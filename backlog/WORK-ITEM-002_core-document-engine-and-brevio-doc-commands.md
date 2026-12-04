@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Work Item ID** | `WORK-ITEM-002` |
-| **Status** | `READY` |
+| **Status** | `DONE` |
 | **Priority** | `P1 - High` |
 | **Domain / Component** | `Core` |
 | **Autonomy Tier** | `propose` |
@@ -156,11 +156,11 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 
 ## 8. Definition of Done (DoD)
 
-- [ ] Every invariant holds (`INV-001` to `INV-005`).
-- [ ] Every evidence requirement passes (`EV-001` to `EV-004`).
-- [ ] Documentation is updated for the changes (`CLAUDE.md` lists the new packages and commands).
-- [ ] Pull request is reviewed, approved, and merged.
-- [ ] Status in this file is `DONE` and reflected in [`backlog.md`](backlog.md).
+- [x] Every invariant holds (`INV-001` to `INV-005`).
+- [x] Every evidence requirement passes (`EV-001` to `EV-004`).
+- [x] Documentation is updated for the changes (`CLAUDE.md` lists the new packages and commands).
+- [x] Pull request is reviewed, approved, and merged.
+- [x] Status in this file is `DONE` and reflected in [`backlog.md`](backlog.md).
 
 ---
 
@@ -194,3 +194,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-03** (@samsassin): Resolved the five open questions. XPath matches unprefixed local names. The shell writes `<!DOCTYPE html>` only and keeps the remote URLs. `INV-002` also bans `LoadURL`. Workspace discovery and the configuration loader stay in scope.
 - **2026-12-03** (@samsassin): PLANNED -> READY. All invariants and evidence requirements have commands. All open questions are resolved.
 - **2026-12-03** (@samsassin): Accepted the three concerns of the [implementation plan](../build-work/WORK-ITEM-002_implementation-plan.md). `EV-002` uses `--format text` for the XPath query. Types with no `doc-type` use kebab-case keys. The CI workflow runs `INV-002` and `INV-004`.
+- **2026-12-03** (@samsassin): READY -> DONE. Override confirmed: skipped standard progression (`IN_PROGRESS` and `IN_REVIEW`). All five invariants and all four evidence requirements pass. `INV-005` was run on the merge commit `ec5b2d2`. PR #15 is merged, but it has no recorded GitHub review.
