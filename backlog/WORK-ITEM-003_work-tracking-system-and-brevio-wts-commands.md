@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Work Item ID** | `WORK-ITEM-003` |
-| **Status** | `READY` |
+| **Status** | `IN_PROGRESS` |
 | **Priority** | `P1 - High` |
 | **Domain / Component** | `CLI` |
 | **Autonomy Tier** | `propose` |
@@ -202,3 +202,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-03** (@samsassin): `TOPIC-008` is `DECIDED`. The lock retries three times with exponential backoff. A lock older than 10 minutes is stale, and `check` reports it only as a warning.
 - **2026-12-03** (@samsassin): The first backoff wait is 100 ms. `TOPIC-008` graduated into the CLI and WTS specifications. All open questions are resolved.
 - **2026-12-03** (@samsassin): PLANNED -> READY. All five invariants and all four evidence requirements have commands. All open questions are resolved.
+- **2026-12-03** (@samsassin): READY -> IN_PROGRESS. The runtime intent package is not seeded yet, because `brevio wts start` comes in Phase 3.
