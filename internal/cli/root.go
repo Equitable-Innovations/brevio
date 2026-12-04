@@ -42,7 +42,7 @@ func NewRootCommand(env Env) *cobra.Command {
 	})
 	root.CompletionOptions.DisableDefaultCmd = true
 
-	root.AddCommand(newInitCommand(env, initcmd.Run))
+	root.AddCommand(newInitCommand(env, initcmd.Run), newDocCommand(env))
 
 	flags := root.PersistentFlags()
 	flags.String(flagRoot, "", "project root directory")

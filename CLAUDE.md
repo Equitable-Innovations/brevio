@@ -15,16 +15,25 @@ the structure of the documents that it will generate.
 - Module: `github.com/Equitable-Innovations/brevio`, Go 1.26, `cobra` for the command tree.
 - Layout: `cmd/brevio/` is the entry point. `internal/cli/` holds the root command, the global flags (`--root`,
   `--format`, `--quiet`), exit codes, `ExitError`, the environment, and the printer. `internal/initcmd/` holds the
-  `brevio init` logic.
+  `brevio init` logic. `internal/cli/` also holds the `brevio doc` command group (`doc.go`, `workspace.go`).
+  `internal/workspace/` finds the workspace root and loads `.brevio/brevio.config.json`. `internal/xhtml/` parses and serializes strict XHTML, reads and writes the
+  baseline `<meta>` tags, runs XPath queries, and holds the embedded M3 base shell template. `internal/schema/` holds
+  the registry of the 46 document types and the baseline rules. `internal/doc/` holds the validate and query
+  services, with fixtures in `testdata/`. The schema command uses `internal/schema` directly.
 - Commands (only these commands exist, so do not invent others):
   - `go build ./...`
   - `go vet ./...`
   - `go test ./...`
   - `go build -o bin/brevio ./cmd/brevio` (`bin/` is git-ignored)
-- CI: `.github/workflows/ci.yml` runs build, vet, and test on every push and pull request. There is no lint or format
-  command other than `go vet`.
+- CI: `.github/workflows/ci.yml` runs build, vet, and test on every push and pull request. It also checks that no Go
+  file uses the network (`net/http`, `net.Dial`, `LoadURL`) and that the `brevio doc` commands change no file. There is
+  no lint or format command other than `go vet`.
 - Behavior built so far: `brevio init` creates `.brevio/` and an empty `.brevio/brevio.config.json`. If `.brevio/` exists, it
   changes nothing, prints a message, and exits with code `2`.
+- `brevio doc validate --file <path>` checks a strict XHTML document against the baseline rules (exit code `3` if it is
+  invalid). `brevio doc query --file <path>` reads one fragment: `--xpath` for XHTML, `--jq` for JSON and JSONL.
+  `brevio doc schema --type <doc-type>` prints the schema of one document type (exit code `2` for an unknown type).
+  The `doc` commands only read, and they need no workspace.
 - Add each new command group with real behavior, not as an empty stub. Follow the
   [CLI specification](build-docs/cli/README.md).
 

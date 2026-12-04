@@ -54,6 +54,12 @@ func (p *Printer) Success(text string, value any) error {
 	if p.quiet {
 		return nil
 	}
+	return p.Data(text, value)
+}
+
+// Data prints one line like Success, but also in quiet mode. A command uses it for the data that the caller asked
+// for, such as query matches, as opposed to a status line.
+func (p *Printer) Data(text string, value any) error {
 	if p.format == FormatJSON {
 		return p.writeJSON(p.env.Stdout, value)
 	}
@@ -65,12 +71,18 @@ func (p *Printer) Success(text string, value any) error {
 // A failed write is ignored: nothing else can report it.
 func (p *Printer) Error(err error) {
 	name := unexpectedErrorName
+	object := map[string]any{}
 	var exitErr *ExitError
 	if errors.As(err, &exitErr) {
 		name = exitErr.Name
+		for key, value := range exitErr.Fields {
+			object[key] = value
+		}
 	}
 	if p.format == FormatJSON {
-		_ = p.writeJSON(p.env.Stderr, map[string]string{"error": name, "message": err.Error()})
+		object["error"] = name
+		object["message"] = err.Error()
+		_ = p.writeJSON(p.env.Stderr, object)
 		return
 	}
 	_, _ = fmt.Fprintln(p.env.Stderr, err.Error())

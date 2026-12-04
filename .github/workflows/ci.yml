@@ -23,3 +23,12 @@ jobs:
         run: go vet ./...
       - name: Test
         run: go test ./...
+      - name: Check that no Go file uses the network
+        run: '! grep -r -e "net/http" -e "net\.Dial" -e "LoadURL" --include=*.go .'
+      - name: Check that the doc commands only read
+        run: >-
+          go build -o bin/brevio ./cmd/brevio
+          && ./bin/brevio doc validate --file internal/doc/testdata/valid.html
+          && ./bin/brevio doc query --file internal/doc/testdata/valid.html --xpath "//title"
+          && git diff --quiet
+          && test -z "$(git status --porcelain --untracked-files=all -- internal)"
