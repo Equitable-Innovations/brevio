@@ -13,7 +13,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | Total Work Items | Backlog | Planned | Ready | In Progress | In Review | Done | Blocked |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 4 | 0 | 0 | 1 | 0 | 0 | 3 | 0 |
+| 5 | 0 | 0 | 2 | 0 | 0 | 3 | 0 |
 
 ---
 
@@ -24,6 +24,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 | ID | Title | Status | Priority | Domain | Autonomy Tier | Assignee | Target Release | Active | Last Updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---:|:---|
 | [`WORK-ITEM-004`](WORK-ITEM-004_intent-ledger-engine-and-brevio-work-item-commands.md) | Intent Ledger Engine and `brevio work-item` Commands | `READY` | `P1` | `Work Items` | `propose` | Unassigned | `v0.1.0` | 2026-12-04 | 2026-12-04 |
+| [`WORK-ITEM-005`](WORK-ITEM-005_work-items-static-ui-templates-and-brevio-doc-new.md) | Work Items Static UI Templates and `brevio doc new` | `READY` | `P1` | `Static UI` | `propose` | Unassigned | `v0.1.0` | 2026-12-04 | 2026-12-04 |
 
 ---
 

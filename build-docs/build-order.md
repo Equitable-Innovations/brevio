@@ -64,13 +64,19 @@ items.
     - Build the `brevio work-item` commands: `ledger slice`, `unit start`, `unit verify`, `unit complete`, and
       `hooks install`. The `hooks install` command writes the `build-gate` hook templates for protected paths and locked
       test files.
-    - Build the Work Items M3 Static UI templates: intent, strategy, decomposition and ledger, sub-intent, unit, review
-      findings, lessons, and the conversation and metrics views.
+    - Build `brevio work-item ledger sync`, `gate record`, and `sub-intent verify`.
     - Specifications: [`docs/work-items/README.md`](docs/work-items/README.md), [
-      `docs/work-items/intent-ledger.md`](docs/work-items/intent-ledger.md), [
-      `static-ui/README.md`](static-ui/README.md)
+      `docs/work-items/intent-ledger.md`](docs/work-items/intent-ledger.md)
 
-- Phase 4: MCP Server Core & Agent Assets (MVP Launch Cut) (NOT-STARTED: `WORK-ITEM-005`)
+- Phase 3b: Work Items Static UI Templates (`brevio doc new`) (NOT-STARTED: `WORK-ITEM-005`)
+    - Build one embedded M3 template for each Work Items XHTML document type: intent, strategy, decomposition,
+      intent verification, intent summary, conversation summary, review findings, sub-intent, unit, review policy, and
+      lessons. The writers of Phase 3 render through these templates.
+    - Build `brevio doc new`. It writes an empty, valid skeleton of a document type.
+    - Specifications: [`static-ui/README.md`](static-ui/README.md), [`docs/work-items/README.md`](docs/work-items/README.md),
+      [`cli/README.md`](cli/README.md)
+
+- Phase 4: MCP Server Core & Agent Assets (MVP Launch Cut) (NOT-STARTED: `WORK-ITEM-006`)
     - Build the `brevio mcp` stdio server. It shares the internal Go service packages of the CLI. It returns stable
       error codes (`not_found`, `invalid_input`, `invalid_document`, `gate_failed`, `conflict`, `forbidden`). It applies
       the human-only authority limits.
@@ -86,7 +92,7 @@ items.
     - Specifications: [`mcp/README.md`](mcp/README.md), [`cli/README.md`](cli/README.md), [
       `project-mgr/wts/README.md`](project-mgr/wts/README.md)
 
-- Phase 5: Project Manager (`brevio pm`) (Post-MVP, can run in parallel with Phases 6 and 7) (NOT-STARTED: `WORK-ITEM-006`)
+- Phase 5: Project Manager (`brevio pm`) (Post-MVP, can run in parallel with Phases 6 and 7) (NOT-STARTED: `WORK-ITEM-007`)
     - Build document scaffolding and management: `brevio pm init` (`prd.html`, `fsd.html`), `initiative add`,
       `epic add`, and `milestone add`. These documents have parent and child rollup lifecycles.
     - Build the dependency DAG (directed acyclic graph) in `.brevio/project-mgr/edges.jsonl`. Build these commands for
@@ -102,7 +108,7 @@ items.
     - Specifications: [`project-mgr/README.md`](project-mgr/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 6: Project Wiki (`brevio wiki`) (Post-MVP, can run in parallel with Phases 5 and 7) (NOT-STARTED: `WORK-ITEM-007`)
+- Phase 6: Project Wiki (`brevio wiki`) (Post-MVP, can run in parallel with Phases 5 and 7) (NOT-STARTED: `WORK-ITEM-008`)
     - Build wiki bootstrap and indexing: `brevio wiki init` (5 core pages, `index.json`, and `index.html`),
       `wiki index`, and `wiki check`. The `wiki check` command covers schema validation, broken links, index drift, and
       git-based `review_due` detection.
@@ -117,7 +123,7 @@ items.
     - Specifications: [`docs/wiki/README.md`](docs/wiki/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 7: OpenAPI Domain (`brevio open-api`) (Post-MVP, can run in parallel with Phases 5 and 6) (NOT-STARTED: `WORK-ITEM-008`)
+- Phase 7: OpenAPI Domain (`brevio open-api`) (Post-MVP, can run in parallel with Phases 5 and 6) (NOT-STARTED: `WORK-ITEM-009`)
     - Build a local OpenAPI 3.0 and 3.1 parser and validator. It supports relative `$ref` values inside `source/`. It
       rejects remote URLs and makes zero network calls.
     - Build the deterministic XHTML projection engine. It generates `catalog.json`, `catalog.html`, the API overviews,
@@ -131,7 +137,7 @@ items.
     - Specifications: [`docs/open-api/README.md`](docs/open-api/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 8: Unified Static UI Polish, Cross-Domain Integrity & Release Hardening (NOT-STARTED: `WORK-ITEM-009`)
+- Phase 8: Unified Static UI Polish, Cross-Domain Integrity & Release Hardening (NOT-STARTED: `WORK-ITEM-010`)
     - Build single-pane Static UI navigation (a rail or a drawer) that connects all four domains: Work Items, Project
       Manager, Wiki, and OpenAPI. Add light and dark M3 themes. Make sure that the UI works offline through `file://`.
       Add interactive dialogs: a diff viewer, a transcript viewer for conversation JSONL, and a telemetry dashboard.
@@ -169,3 +175,4 @@ These guidelines from [`guidelines/README.md`](guidelines/README.md) apply:
 | 2026-11-25 | 0.1.0   | Initial high-level build order across all `build-docs/` subsystems with MVP cut and post-MVP parallel tracks. | User request |
 | 2026-11-25 | 0.1.1   | Rewrote the prose in plain English. No change to the design.                                                  | User request |
 | 2026-12-03 | 0.1.2   | Added story naming and status to each phase.                                                                  | User request |
+| 2026-12-04 | 0.1.3   | Split the Work Items Static UI templates and `brevio doc new` into Phase 3b (`WORK-ITEM-005`). Added `ledger sync`, `gate record`, and `sub-intent verify` to Phase 3. Renumbered the work items of Phases 4 to 8. | TOPIC-009, User request |

@@ -153,6 +153,8 @@ chips. It also shows the prerequisite sub-intent references and the navigation l
 
 ### 3.2. Sub-Intent Objective & Milestone Scope
 
+Section id: `sub-intent-objective`.
+
 Defines the exact architectural deliverable of this milestone:
 
 - Primary Engineering Objective: A clear statement of what the sub-intent produces, integrates, or refactors.
@@ -160,6 +162,8 @@ Defines the exact architectural deliverable of this milestone:
 - Prerequisite Gate Status: Assertion of upstream sub-intent completion and database/environment prerequisites.
 
 ### 3.3. Sub-Intent Context & Strict "Do Not Touch" Constraints
+
+Section id: `sub-intent-constraints`.
 
 Replaces implicit tribal assumptions with explicit boundaries:
 
@@ -171,6 +175,8 @@ Replaces implicit tribal assumptions with explicit boundaries:
 
 ### 3.4. Referenced Architectural Patterns & Code Templates
 
+Section id: `referenced-patterns`.
+
 Gives explicit reference points to existing codebase patterns. The agent does not have to guess stylistic or
 architectural norms:
 
@@ -179,6 +185,8 @@ architectural norms:
 - Target Conventions: Naming conventions, error handling contracts, and transaction management rules to follow.
 
 ### 3.5. Sequential Atomic Unit Manifest
+
+Section id: `unit-manifest`. It holds the table `unit-manifest-table`.
 
 The operational core of the sub-intent specification. It details each atomic unit in the execution sequence:
 
@@ -221,6 +229,8 @@ Each unit entry enforces:
 
 ### 3.6. Upfront Edge Cases & Cross-Unit Hazard Matrix
 
+Section id: `hazard-matrix`.
+
 Catalogs all boundary hazards and race conditions specific to the sub-intent:
 
 - Cross-Unit Data Contention: Potential conflicts when multiple units access shared schema elements or state.
@@ -229,6 +239,8 @@ Catalogs all boundary hazards and race conditions specific to the sub-intent:
   boundaries.
 
 ### 3.7. Sub-Intent Verification Gating & Integration Commands
+
+Section id: `sub-intent-verification-gate`.
 
 Specifies the automated integration commands that must execute successfully before the sub-intent can be marked
 `verified`:
@@ -282,6 +294,7 @@ Downstream unit planners, subagents, and orchestrators query targeted fragments 
 
 | Date       | Version | Description                                                                                                                                                                                           | Source                           |
 |:-----------|:--------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.5.0 | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-12-04 | 0.4.1 | Added the `index`, `title`, `category`, and optional `assigned-agent` cells to the unit row format, so that the row carries every required ledger field. | TOPIC-009 |
 | 2026-12-04 | 0.4.0 | Defined the unit row format that `brevio work-item ledger sync` reads: `data-unit-id` and one `data-field` cell for each of `depends-on`, `target-scope`, `implements`, and `invariants`. | TOPIC-009 |
 | 2026-11-25 | 0.3.1 | Rewrote the prose in plain English. No change to the design. | User request |

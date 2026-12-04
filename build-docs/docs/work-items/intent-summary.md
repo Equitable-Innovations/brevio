@@ -161,6 +161,8 @@ link to the parent intent decomposition.
 
 ### 3.2. Work Item Completion Verdict & Executive Synthesis
 
+Section id: `completion-verdict`.
+
 This section is the executive summary. It certifies that the work item is complete:
 
 - Final Verdict Banner: A banner that is easy to see. It shows `SUCCESSFUL DELIVERY`.
@@ -169,6 +171,8 @@ This section is the executive summary. It certifies that the work item is comple
 - Merge Readiness Certification: A clear statement that all quality gates and tests passed.
 
 ### 3.3. Evidence Fulfillment & Traceability Verification
+
+Section id: `evidence-traceability`. It holds the table `evidence-traceability-table`.
 
 This section audits the delivery of each evidence requirement from `01_solution_strategy.html`:
 
@@ -182,6 +186,8 @@ This section audits the delivery of each evidence requirement from `01_solution_
 
 ### 3.4. Sub-Intent & Milestone Execution Rollup
 
+Section id: `sub-intent-rollup`. It holds the table `sub-intent-rollup-table`.
+
 This section is a scorecard for each completed sub-intent:
 
 | Sub-Intent ID                      | Sub-Intent Title                    | Sequence | Status      | Units | Duration | Tokens | Verdict |
@@ -192,6 +198,8 @@ This section is a scorecard for each completed sub-intent:
 
 ### 3.5. Cumulative Code Deliverables & File Modification Registry
 
+Section id: `deliverables`.
+
 This section lists all code changes at the repository level:
 
 - Total Files Created / Modified: The total count (for example, 6 created, 4 modified, 0 deleted).
@@ -199,6 +207,8 @@ This section lists all code changes at the repository level:
 - Subsystem Breakdown: The changes, grouped by layer (database, service, API, tests).
 
 ### 3.6. Full-Lifecycle Verification & Quality Gate Audit
+
+Section id: `verification-audit`.
 
 This section collects the evidence from all verification gates:
 
@@ -210,12 +220,16 @@ This section collects the evidence from all verification gates:
 
 ### 3.7. Edge Case, Risk & Failure-Mode Post-Mortem
 
+Section id: `post-mortem`.
+
 This section reviews how the work handled the system risks and edge cases from `02_intent_decomposition.html`:
 
 - A statement that automated tests proved the edge cases for token expiration, concurrent refresh requests, and DB
   failover.
 
 ### 3.8. Comprehensive Telemetry & Cost Accounting
+
+Section id: `telemetry`.
 
 This section shows in detail the resources that the agents used:
 
@@ -225,6 +239,8 @@ This section shows in detail the resources that the agents used:
 - Efficiency Metric: The ratio of tokens to lines, and the cache hit rates.
 
 ### 3.9. Pull Request & Deployment Handoff Guide
+
+Section id: `pr-handoff-guide`. It holds the element `pr-description-markdown`.
 
 This section helps the review and the merge:
 
@@ -276,6 +292,7 @@ summary metrics:
 
 | Date       | Version | Description                                                                                                                                                                                            | Source                           |
 |:-----------|:--------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.4.0 | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 0.3.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.3.0 | Evidence requirements now come from the solution strategy. | TOPIC-007 |
 | 2026-10-31 | 0.2.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |

@@ -156,6 +156,8 @@ navigation link back to `sub_intent_spec.html`.
 
 ### 3.2. Sub-Intent Milestone Achievement & Executive Outcome
 
+Section id: `milestone-outcome`.
+
 This section is the executive summary of the completed engineering milestone:
 
 - Milestone Verdict Banner: An indicator that is easy to see. It shows `SUCCESS`.
@@ -164,6 +166,8 @@ This section is the executive summary of the completed engineering milestone:
 - Readiness Declaration: A formal authorization that states whether Sub-Intent $N+1$ is cleared to activate.
 
 ### 3.3. Unit Manifest Execution Scorecard
+
+Section id: `unit-scorecard`. It holds the table `unit-scorecard-table`.
 
 This section is a full execution matrix for all atomic units:
 
@@ -177,6 +181,8 @@ This section is a full execution matrix for all atomic units:
 
 ### 3.4. Cumulative Sub-Intent File Touchpoints & Diff Metrics
 
+Section id: `file-touchpoints`. It holds the table `sub-intent-file-touchpoints-table`.
+
 This section lists the file changes across all units in the sub-intent:
 
 | File Path                                            | Change Type | Net Lines | Participating Units |
@@ -187,6 +193,8 @@ This section lists the file changes across all units in the sub-intent:
 
 ### 3.5. Sub-Intent Integration & Validation Gate Rollup
 
+Section id: `gate-rollup`.
+
 This section cites the authoritative verification evidence:
 
 - Sub-Intent Verification Reference: A link to [`sub_intent_verification.html`](sub_intent_verification.html) with the
@@ -196,6 +204,8 @@ This section cites the authoritative verification evidence:
 
 ### 3.6. Context Integrity & Boundary Audit
 
+Section id: `boundary-audit`.
+
 This section makes sure that the work complies with repository boundaries:
 
 - "Do Not Touch" Audit: A formal sign-off that the sub-intent units changed zero protected or off-limit files.
@@ -203,12 +213,16 @@ This section makes sure that the work complies with repository boundaries:
 
 ### 3.7. Sub-Intent Edge Case & Hazard Resolution Review
 
+Section id: `hazard-review`.
+
 This section reviews how the work resolved the edge cases that the plan listed:
 
 - A review of the database migration idempotency, rollback handling, and constraint validation that the sub-intent
   tested.
 
 ### 3.8. Sub-Intent Telemetry & Resource Consumption
+
+Section id: `telemetry`.
 
 This section gives the cost and performance in detail:
 
@@ -252,6 +266,7 @@ Downstream decomposition agents, work item summary routines, and CLI inspectors 
 
 | Date       | Version | Description                                                                                                                                                                                 | Source                           |
 |:-----------|:--------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.3.0   | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 0.2.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-10-31 | 0.2.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |
 | 2026-09-06 | 0.1.0   | Initial canonical sub-intent summary specification (`sub_intent_summary.html`) establishing milestone scorecards, file touchpoint aggregation, boundary audits, telemetry rollups, and XPath queries. | [Work Item Documents](README.md) |

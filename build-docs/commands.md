@@ -62,6 +62,7 @@ Source: [CLI specification](cli/README.md#output-and-exit-codes).
 | `brevio doc query --file <path> --jq <expression>` | Prints the result of a JSON query on a JSON or JSONL file. | [CLI](cli/README.md#document-commands) |
 | `brevio doc validate --file <path>` | Makes sure that the document is well-formed XML and carries the seven baseline tags. | [CLI](cli/README.md#document-commands) |
 | `brevio doc schema --type <doc-type>` | Prints the schema of a document type. | [CLI](cli/README.md#document-commands) |
+| `brevio doc new --type <doc-type> --file <path> --doc-id <id>` | Writes an empty skeleton of a Work Items XHTML document type. `--meta` fills a domain tag. `--force` replaces an existing file. | [CLI](cli/README.md#document-commands) |
 
 ### Work Items
 
@@ -199,7 +200,7 @@ This table shows which command group creates, changes, or reads each document fa
 
 | Document family | Commands that write it | Commands that read it |
 | :--- | :--- | :--- |
-| Work item intent package and intent ledger | `brevio wts start`, `brevio work-item ledger sync`, `gate record`, `unit ...`, `sub-intent verify` | `brevio work-item ledger slice`, `brevio doc query` |
+| Work item intent package and intent ledger | `brevio wts start`, `brevio work-item ledger sync`, `gate record`, `unit ...`, `sub-intent verify`, `brevio doc new` | `brevio work-item ledger slice`, `brevio doc query` |
 | Backlog index and work item files | `brevio wts add`, `edit`, `remove` | `brevio wts list`, `check` |
 | Backlog view (`backlog.md`) | `brevio wts generate` | None |
 | PRD, FSD, epics, initiatives, milestones | `brevio pm init`, `epic add`, `initiative add`, `milestone add`, `gate` | `brevio pm graph`, `check`, `brevio doc query` |
@@ -217,3 +218,4 @@ This table shows which command group creates, changes, or reads each document fa
 | 2026-11-04 | 0.1.0 | Initial consolidated list of CLI commands and MCP tools. | CLI, MCP, WTS, Project Manager, OpenAPI, and Wiki specifications |
 | 2026-11-25 | 0.1.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-12-04 | 0.2.0 | Added `brevio work-item ledger sync`, `gate record`, and `sub-intent verify`, the `--work-item`, `--writer`, and `--approver` flags, and the `work_item` input of the MCP work item tools. | TOPIC-009 |
+| 2026-12-04 | 0.3.0 | Added `brevio doc new`. | TOPIC-010 |

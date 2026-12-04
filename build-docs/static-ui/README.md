@@ -189,6 +189,11 @@ All document templates inherit a standard XHTML shell:
 </html>
 ```
 
+Every Work Items XHTML template is also the source of the skeleton that `brevio doc new` writes. A skeleton holds the
+base shell, the seven baseline tags, every domain tag of the type with `content=""`, and every section of the type. Each
+section holds its `id`, its heading, and its empty structure: a table with its `id` and header row, an empty `md-list`,
+or an empty card. A skeleton holds no placeholder text and no comments.
+
 ### 2. Domain-Specific Template Specifications
 
 #### A. Intent Specification Template (`00_intent_spec.html`)
@@ -223,6 +228,16 @@ All document templates inherit a standard XHTML shell:
 - Protected Resource Registry: List of protected paths and frozen contracts.
 - Ledger Tree View: Interactive state machine view. It shows the real-time unit state, holds, gate verdicts, approver
   names, and relative file links.
+
+#### C2. Intent Verification & Summary Templates (`03_intent_verification.html`, `04_intent_summary.html`, `05_intent_conversation_summary.html`)
+
+- Intent Verification: Verification strategy card, evidence matrix table with a verdict chip per row, test suite cards
+  with literal command output, quality gate and invariant monitor tables, manual check table, and the gating verdict
+  chip.
+- Intent Summary: Completion verdict chips, evidence traceability table, sub-intent rollup table, deliverables list,
+  telemetry metric cards, and the pull request handoff card.
+- Intent Conversation Summary: Decision table, planning telemetry metric cards, friction list, AI component improvement
+  cards, and the handoff sign-off card.
 
 #### D. Sub-Intent Templates (`sub_intent_spec.html`, `sub_intent_verification.html`, `sub_intent_summary.html`)
 
@@ -383,6 +398,7 @@ that builds or serves templates, the bundled distribution assets, and the produc
 
 | Date       | Version | Description                                                                                                                                                         | Source                                  |
 |:-----------|:--------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------|
+| 2026-12-04 | 0.8.0   | Added the skeleton rules of `brevio doc new` and the templates of the intent verification, intent summary, and intent conversation summary. | TOPIC-010 |
 | 2026-11-25 | 0.7.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-04 | 0.7.0   | Added the navigation tree and the state display rules to the Wiki template. | TOPIC-002 |
 | 2026-11-04 | 0.6.0   | Removed the SDK & API domain from the navigation rail, the domain integration table, and the template list. | TOPIC-004 |
