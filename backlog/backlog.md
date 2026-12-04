@@ -13,7 +13,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | Total Work Items | Backlog | Planned | Ready | In Progress | In Review | Done | Blocked |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 3 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
+| 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
 
 ---
 
@@ -23,7 +23,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | ID | Title | Status | Priority | Domain | Autonomy Tier | Assignee | Target Release | Active | Last Updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---:|:---|
-| [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md) | Work Tracking System and `brevio wts` Commands | `READY` | `P1` | `CLI` | `propose` | Unassigned | `v0.1.0` | 2026-12-03 | 2026-12-03 |
+| [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md) | Work Tracking System and `brevio wts` Commands | `IN_PROGRESS` | `P1` | `CLI` | `propose` | Unassigned | `v0.1.0` | 2026-12-03 | 2026-12-03 |
 
 ---
 
