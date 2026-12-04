@@ -188,6 +188,31 @@ The operational core of the sub-intent specification. It details each atomic uni
 | `unit_002_seed_roles`       | 2        | `database` | Seed baseline RBAC permissions                      | `V2__seed_roles.sql`   | `unit_001_create_tables`    | `agent:database-specialist` |
 | `unit_003_verify_migration` | 3        | `test`     | Execute migration integration test suite            | `AuthMigrationIT.java` | `unit_002_seed_roles`       | `agent:backend-engineer`    |
 
+`brevio work-item ledger sync` reads the table `unit-manifest-table` to fill the units of the ledger. Each unit row has
+this format:
+
+- The row `<tr>` carries `data-unit-id` with the unit ID.
+- One cell `<td data-field="...">` holds each ledger field: `index`, `title`, `category`, `depends-on`,
+  `target-scope`, `implements`, `invariants`, and the optional `assigned-agent`. `index`, `title`, `category`, and
+  `assigned-agent` hold plain text. The other cells hold a comma-separated list of `<code>` items. An empty
+  `depends-on` cell means no prerequisites.
+- `category` is one of the unit categories of the ledger schema. `assigned-agent` becomes `assignedAgent.role`.
+- `target-scope` and `implements` must hold at least one item.
+- Cells without `data-field` hold other content. Sync ignores them.
+
+```xml
+<tr data-unit-id="unit_002_seed_roles">
+  <td data-field="index">2</td>
+  <td data-field="title">Seed baseline RBAC permissions</td>
+  <td data-field="category">database</td>
+  <td data-field="depends-on"><code>unit_001_create_tables</code></td>
+  <td data-field="target-scope"><code>db/seeds/V2__seed_roles.sql</code></td>
+  <td data-field="implements"><code>EV-002</code></td>
+  <td data-field="invariants"><code>INV-001</code>, <code>INV-003</code></td>
+  <td data-field="assigned-agent">agent:database-specialist</td>
+</tr>
+```
+
 Each unit entry enforces:
 
 - Atomic Single Responsibility: Scoped strictly to one discrete modification or artifact.
@@ -230,7 +255,7 @@ Downstream unit planners, subagents, and orchestrators query targeted fragments 
 ### Retrieving Next Executable Unit by Prerequisites
 
 ```xpath2
-//table[@id='unit-manifest-table']//tr[@data-unit-status='pending' and @data-depends-on='']
+//table[@id='unit-manifest-table']//tr[@data-unit-id][not(td[@data-field='depends-on']/code)]
 ```
 
 ### Extracting Sub-Intent "Do Not Touch" Constraints
@@ -257,6 +282,8 @@ Downstream unit planners, subagents, and orchestrators query targeted fragments 
 
 | Date       | Version | Description                                                                                                                                                                                           | Source                           |
 |:-----------|:--------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.4.1 | Added the `index`, `title`, `category`, and optional `assigned-agent` cells to the unit row format, so that the row carries every required ledger field. | TOPIC-009 |
+| 2026-12-04 | 0.4.0 | Defined the unit row format that `brevio work-item ledger sync` reads: `data-unit-id` and one `data-field` cell for each of `depends-on`, `target-scope`, `implements`, and `invariants`. | TOPIC-009 |
 | 2026-11-25 | 0.3.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.3.0 | Added the light path, where the intent decomposition holds the unit manifest. Corrected the sub-intent directory name in the layout. | TOPIC-007 |
 | 2026-10-31 | 0.2.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |

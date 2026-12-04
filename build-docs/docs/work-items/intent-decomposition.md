@@ -304,7 +304,30 @@ the document records:
 - Target Subsystems & Code Boundaries: Affected modules and source packages.
 - Entrance & Exit Conditions: Prerequisites to start and verification conditions to finish.
 
-For the light path, this section holds the unit manifest directly. See
+The section holds the table `sub-intent-table`. `brevio work-item ledger sync` reads it to fill the sub-intents of the
+ledger:
+
+- The table carries `data-execution-mode` (`sequential` or `parallel`). The value becomes the `executionMode` of the
+  intent.
+- Each row `<tr>` carries `data-sub-intent-id` with the sub-intent ID.
+- One cell `<td data-field="...">` holds each ledger field: `index`, `title`, `depends-on`, and `execution-mode`.
+  `depends-on` is a comma-separated list of `<code>` sub-intent IDs. An empty `depends-on` cell means no prerequisites.
+- Cells without `data-field` hold the other content of the section (milestone intent, agent roles, unit estimate,
+  subsystems, entrance and exit conditions). Sync ignores them.
+
+```xml
+<table id="sub-intent-table" data-execution-mode="sequential">
+  <tr data-sub-intent-id="sub_intent_02_backend_services">
+    <td data-field="index">2</td>
+    <td data-field="title">Core Authentication Services</td>
+    <td data-field="depends-on"><code>sub_intent_01_auth_schema</code></td>
+    <td data-field="execution-mode">parallel</td>
+    <td>Users can sign in with a password and receive a token.</td>
+  </tr>
+</table>
+```
+
+For the light path, this section holds the table `unit-manifest-table` directly and no `sub-intent-table`. See
 [Light Path for a One-Milestone Intent](#4-light-path-for-a-one-milestone-intent).
 
 ### 3.8. Dependency Graph, Critical Path & Parallel Branches
@@ -374,8 +397,9 @@ Section id: `gating-strategy`. Defines the gates that govern transitions:
 An intent that delivers one milestone uses the light path. The `layout` tag is `light`.
 
 - The decomposition declares one implicit sub-intent. `total-sub-intents` is `1`.
-- Section `sub-intent-breakdown` holds the unit manifest directly, in the format of the Sequential Atomic Unit Manifest
-  in [`sub-intent-specification.md`](sub-intent-specification.md).
+- Section `sub-intent-breakdown` holds the table `unit-manifest-table` directly, in the format of the Sequential Atomic
+  Unit Manifest in [`sub-intent-specification.md`](sub-intent-specification.md). `brevio work-item ledger sync` creates
+  the one sub-intent entry of the ledger with the ID `sub_intent_01_{intent_slug}` and `executionMode` `sequential`.
 - `brevio` writes no `sub_intent_spec.html`, `sub_intent_verification.html`, or `sub_intent_summary.html`.
 - Unit directories sit under `units/` at the work item root.
 - The ledger keeps one sub-intent entry, so the scheduling rules do not change. The sub-intent gate is the intent
@@ -445,7 +469,7 @@ do not read the full document.
 ### Querying the Ordered Sub-Intent Breakdown
 
 ```xpath2
-//section[@id='sub-intent-breakdown']//md-elevated-card[@data-sub-intent-id]
+//table[@id='sub-intent-table']//tr[@data-sub-intent-id]
 ```
 
 ### Retrieving the Protected Resource Registry
@@ -501,6 +525,7 @@ do not read the full document.
 
 | Date       | Version | Description                                                                                                                                                                                                  | Source                           |
 |:-----------|:--------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.4.0   | Defined the table `sub-intent-table` that `brevio work-item ledger sync` reads: `data-execution-mode` on the table, `data-sub-intent-id` on each row, and one `data-field` cell for each of `index`, `title`, `depends-on`, and `execution-mode`. Defined the implicit sub-intent of the light path. | TOPIC-009 |
 | 2026-11-25 | 0.3.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.3.0   | Made the decomposition the implementation plan. Added the plan view, plan interrogation, plan acceptance gate, `plan-files`, `risk-class`, `layout`, and the acceptance record. Took component, schema, and agent tooling detail from the solution strategy. Added the light path for a one-milestone intent. | TOPIC-007                        |
 | 2026-10-31 | 0.2.0   | Replaced the implementation plan with the intent decomposition: sub-intent DAG, parallel branch rules, Protected Resource Registry, confidence gates, and rehearsed rollback.                                  | TOPIC-005                        |

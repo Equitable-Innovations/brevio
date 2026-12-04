@@ -65,9 +65,9 @@ The command `brevio mcp` starts the server on standard input and output. The ser
 
 | Tool | Input | Result |
 | :--- | :--- | :--- |
-| `brevio_ledger_slice` | `unit_id` | The context slice of one unit. The slice is typically under 400 tokens. |
-| `brevio_update_unit` | `unit_id`, `action` (`start`, `verify`, or `complete`), and for `complete`: `verdict`, `exit_code`, `tokens`, `duration_ms` | The new unit state. A `fail` verdict raises `retries`. |
-| `brevio_get_gate_state` | `unit_id` | The gate type, the verdict, the approver, and any hold on the unit. |
+| `brevio_ledger_slice` | `work_item`, `unit_id` | The context slice of one unit. The slice is typically under 400 tokens. |
+| `brevio_update_unit` | `work_item`, `unit_id`, `action` (`start`, `verify`, or `complete`), and for `complete`: `verdict`, `exit_code`, `tokens`, `duration_ms` | The new unit state. A `fail` verdict raises `retries`. |
+| `brevio_get_gate_state` | `work_item`, `unit_id` | The gate type, the verdict, the approver, and any hold on the unit. |
 
 An agent reports a failing unit with `brevio_update_unit` and the action `complete` with the verdict `fail`.
 
@@ -192,6 +192,7 @@ A tool call for one of these actions returns `forbidden`.
 
 | Date | Version | Description | Source |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | 0.4.0 | Added the `work_item` input to the work item tools. | TOPIC-009 |
 | 2026-11-04 | 0.3.0 | Added the wiki tools, the `brevio://wiki/index` resource, and the wiki authority limits. | TOPIC-002 |
 | 2026-11-04 | 0.2.0 | Added the OpenAPI tools and the `brevio://open-api/catalog` resource. | TOPIC-003 |
 | 2026-11-01 | 0.1.0 | Initial specification: transport, document, work item, WTS, and project manager tools, resources, errors, and authority limits. | TOPIC-006 |

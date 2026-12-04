@@ -351,7 +351,8 @@ Work items follow strict naming conventions under `.brevio/work_items/`:
 
 ### Naming Conventions
 
-- Work Item Directory: `{UTC_TIMESTAMP}_{kebab-case-slug}` (for example `20260830T170936Z_user_auth_service`).
+- Work Item Directory: `{UTC_TIMESTAMP}_{slug}`, where the slug is the WTS slug with each hyphen turned into an
+  underscore (for example `20260830T170936Z_user_auth_service`). The directory name is the ledger `intentId`.
 - Sequential Root Prefixes: `00_` through `07_` keep the files in order in file explorers and in CLI sorting.
 - Sub-Intent Directories: `sub_intent_{NN}_{kebab-case-slug}` with two-digit zero padding (for example
   `sub_intent_01_auth_schema`).
@@ -394,8 +395,6 @@ ledger and do not traverse the filesystem.
   "intentId": "20260830T170936Z_user_auth_service",
   "state": "converging",
   "autonomyTier": "propose",
-  "originRef": null,
-  "externalRef": null,
   "timestamps": {
     "declaredAt": "2026-08-30T17:09:36Z",
     "updatedAt": "2026-08-30T17:15:00Z",
@@ -494,8 +493,8 @@ ledger and do not traverse the filesystem.
 - `writer` and `approver` must name different identities.
 - `state` can also be `closed`. `riskClass` and `layout` copy the values from the planning documents.
 - `targetScope` is required for every unit. It lists file paths or globs.
-- `originRef` links an intent that began from a finding or an alert. `externalRef` holds the ID of a record in a legacy
-  tracking system.
+- `brevio work-item ledger sync` fills `subIntents` from the plan documents. `brevio work-item gate record` records the
+  gates. Every `brevio work-item` command takes `--work-item <N>`.
 - See the complete schema and operational rules in [`intent-ledger.md`](intent-ledger.md).
 
 ---
@@ -785,6 +784,7 @@ graph TD
 
 | Date       | Version | Description                                                                                                                                                                                                                                                                     | Source                           |
 |:-----------|:--------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.5.2   | Set the work item directory slug to underscores. Removed `originRef` and `externalRef` from the ledger summary. Named `ledger sync`, `gate record`, and the `--work-item` flag. | TOPIC-009 |
 | 2026-11-25 | 0.5.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.5.0   | Aligned the planning documents with the intent, spec, and plan artifacts: the intent is the originator's proto-spec and is frozen at acceptance, the solution strategy is the requirements and design spec, and the decomposition is the implementation plan with a plan view and interrogation. Added the `closed` state, risk class approvers, strategy and plan acceptance gates, the light path, and the rule 1 exemption. | TOPIC-007                        |
 | 2026-10-31 | 0.4.0   | Rebuilt the domain around declarative intent: intent-driven hierarchy, convergence state machine, invariant enforcement levels, autonomy tiers, confidence gates, review and lessons documents, intent ledger schema, metadata tags, and renamed document catalog (20 types). | TOPIC-005                        |
