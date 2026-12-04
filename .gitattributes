@@ -1,0 +1,4 @@
+# The embedded WTS templates and the wts fixtures must keep LF line endings on every
+# platform. The golden test compares bytes, and a CRLF checkout would change them.
+internal/wts/templates/** text eol=lf
+internal/wts/testdata/** text eol=lf

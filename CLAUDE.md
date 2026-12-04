@@ -20,13 +20,17 @@ the structure of the documents that it will generate.
   baseline `<meta>` tags, runs XPath queries, and holds the embedded M3 base shell template. `internal/schema/` holds
   the registry of the 46 document types and the baseline rules. `internal/doc/` holds the validate and query
   services, with fixtures in `testdata/`. The schema command uses `internal/schema` directly.
+  `internal/storage/` writes a group of files all at once (with rollback) and holds the lock file.
+  `internal/wts/` holds the Work Tracking System (WTS): the records, the lifecycle and gates, the generated
+  `backlog.md`, the drift check, and the embedded templates. `internal/cli/wts.go` holds the `brevio wts` commands.
 - Commands (only these commands exist, so do not invent others):
   - `go build ./...`
   - `go vet ./...`
   - `go test ./...`
   - `go build -o bin/brevio ./cmd/brevio` (`bin/` is git-ignored)
 - CI: `.github/workflows/ci.yml` runs build, vet, and test on every push and pull request. It also checks that no Go
-  file uses the network (`net/http`, `net.Dial`, `LoadURL`) and that the `brevio doc` commands change no file. There is
+  file uses the network (`net/http`, `net.Dial`, `LoadURL`) and that the `brevio doc` commands change no file. It also checks that the `brevio wts` commands write only inside
+  `.brevio/wts/`. There is
   no lint or format command other than `go vet`.
 - Behavior built so far: `brevio init` creates `.brevio/` and an empty `.brevio/brevio.config.json`. If `.brevio/` exists, it
   changes nothing, prints a message, and exits with code `2`.
@@ -34,6 +38,11 @@ the structure of the documents that it will generate.
   invalid). `brevio doc query --file <path>` reads one fragment: `--xpath` for XHTML, `--jq` for JSON and JSONL.
   `brevio doc schema --type <doc-type>` prints the schema of one document type (exit code `2` for an unknown type).
   The `doc` commands only read, and they need no workspace.
+- `brevio wts` tracks work items in `.brevio/wts/`. It needs a workspace (run `brevio init` first). The commands are
+  `next-id`, `add`, `edit`, `remove`, `list`, `generate`, and `check`. `edit --status` applies the lifecycle gates:
+  a gate that fails exits with code `4`, and `--human-approve` approves the `human-gate` commands of the `DONE` gate.
+  If `backlog.md` or a work item file differs from its record, `check` exits with code `5`. If another process holds
+  the lock file (`.brevio/wts/.wts.lock`), the command exits with code `6`. The `wts` commands write only inside `.brevio/wts/`.
 - Add each new command group with real behavior, not as an empty stub. Follow the
   [CLI specification](build-docs/cli/README.md).
 

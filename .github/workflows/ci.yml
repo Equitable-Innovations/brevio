@@ -32,3 +32,6 @@ jobs:
           && ./bin/brevio doc query --file internal/doc/testdata/valid.html --xpath "//title"
           && git diff --quiet
           && test -z "$(git status --porcelain --untracked-files=all -- internal)"
+      - name: Check that the wts commands write only inside .brevio/wts
+        run: |
+          B=$PWD/bin/brevio && go build -o bin/brevio ./cmd/brevio && T=$(mktemp -d) && cd "$T" && "$B" init && echo keep > keep.txt && h() { find . -type f -not -path './.brevio/wts/*' -exec sha256sum {} + | sort; } && h > ../before.txt && "$B" wts add --title "Scope Probe" --domain CLI && "$B" wts edit --id 1 --priority P1 && "$B" wts generate && h | diff - ../before.txt

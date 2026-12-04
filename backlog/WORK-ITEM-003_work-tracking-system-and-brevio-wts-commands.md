@@ -190,6 +190,12 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 | Do the `epic` and `implements` fields and the Project Manager drift checks belong here? | `resolved` | @samsassin | The fields do, with defaults `—` and `[]`. The checks wait for Phase 5. |
 | Four items are not in the CLI and WTS specifications: the human approval flag, the flag for a skipped state, the lock file path, and the `sh` requirement. Which topic records them in `build-docs/`? | `resolved` | @samsassin | [`TOPIC-008`](../topics/TOPIC-008_wts-gate-flags-and-lock-path.md) graduated into `build-docs/cli/README.md` and `build-docs/project-mgr/wts/README.md`. |
 | A skipped state needs the approval of the user, but an MCP call or a CI job has no terminal. Does `edit` refuse a skipped state with exit code `4` unless an approval flag is set? | `resolved` | @samsassin | Yes. `edit` refuses a skipped state with exit code `4` and changes nothing, unless the caller sets `--confirm-skip`. |
+| The bootstrap template has `[shell command]` in every command cell, so a new work item passes the `READY` gate. What does the embedded template write? | `resolved` | @samsassin | The embedded `template.md` writes `TBD` in every command cell. The gate rejects an empty cell and `TBD`. |
+| Does a move backward, or a move out of `DONE` or `CANCELLED`, need `--confirm-skip`? | `resolved` | @samsassin | Yes. Every transition that is not an edge of the lifecycle diagram needs `--confirm-skip`. A topic follows after the merge. |
+| `next-id` can give an ID again after the removal of the highest work item and its file. Does this work item close that gap? | `resolved` | @samsassin | No. `--keep-file` keeps the ID reserved. A topic for a stored high-water mark follows after the merge. |
+| The metrics row has no `CANCELLED` column. Does the view add one? | `resolved` | @samsassin | No. The view keeps the columns of the bootstrap template. A topic follows after the merge. |
+| The `DONE` gate runs its commands while it holds the lock. Is that acceptable? | `resolved` | @samsassin | Yes. Other writing commands exit with code `6` during a long gate. |
+| The work item files of this repository have no `Epic` and `Implements` rows. Does `edit` add a missing row? | `resolved` | @samsassin | No. A missing row fails with exit code `3`. The migration work item adds the rows. |
 
 ---
 
@@ -203,3 +209,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-03** (@samsassin): The first backoff wait is 100 ms. `TOPIC-008` graduated into the CLI and WTS specifications. All open questions are resolved.
 - **2026-12-03** (@samsassin): PLANNED -> READY. All five invariants and all four evidence requirements have commands. All open questions are resolved.
 - **2026-12-03** (@samsassin): READY -> IN_PROGRESS. The runtime intent package is not seeded yet, because `brevio wts start` comes in Phase 3.
+- **2026-12-03** (@samsassin): Accepted the [implementation plan](../build-work/WORK-ITEM-003_implementation-plan.md) and resolved its six flagged concerns.
