@@ -29,7 +29,7 @@ items.
       `brevio init`.
     - Specification: [`cli/README.md`](cli/README.md)
 
-- Phase 1: Core Document Engine, Storage Primitives & `brevio doc`
+- Phase 1: Core Document Engine, Storage Primitives & `brevio doc` (Complete: `WORK-ITEM-002`)
     - Build workspace root discovery, which finds the nearest parent `.brevio/`. Build the loader for
       `.brevio/brevio.config.json`.
     - Build shared helpers for atomic multi-file writes. Each helper writes a temporary file and then renames it. Build
@@ -44,7 +44,7 @@ items.
       `metadata-elements.md`](metadata-elements.md), [`static-ui/README.md`](static-ui/README.md), [
       `cli/README.md`](cli/README.md)
 
-- Phase 2: Work Tracking System (`brevio wts`) (Self-Hosting Milestone)
+- Phase 2: Work Tracking System (`brevio wts`) (Self-Hosting Milestone) (Complete: `WORK-ITEM-003`)
     - Build the backlog index store (`.brevio/wts/backlog.jsonl`), the Markdown templates for work items, and the
       deterministic `backlog.md` generator.
     - Build the lifecycle transition rules, the date stamps (`created`, `active`, `updated`, `completed`), and the
@@ -54,7 +54,7 @@ items.
     - `brevio wts` replaces the bootstrap backlog script, so `brevio` tracks its own remaining build work.
     - Specification: [`project-mgr/wts/README.md`](project-mgr/wts/README.md)
 
-- Phase 3: Work Items Domain & Intent Convergence Engine (`brevio work-item`)
+- Phase 3: Work Items Domain & Intent Convergence Engine (`brevio work-item`) (NOT-STARTED: `WORK-ITEM-004`)
     - Build runtime intent package seeding (`brevio wts start`). It creates `.brevio/work_items/{timestamp}_{slug}/`. It
       maps the WTS sections into the Tier 1, Tier 2, and Tier 3 XHTML documents and into the project-level
       `review_policy.html` and `lessons.html`.
@@ -70,7 +70,7 @@ items.
       `docs/work-items/intent-ledger.md`](docs/work-items/intent-ledger.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 4: MCP Server Core & Agent Assets (MVP Launch Cut)
+- Phase 4: MCP Server Core & Agent Assets (MVP Launch Cut) (NOT-STARTED: `WORK-ITEM-005`)
     - Build the `brevio mcp` stdio server. It shares the internal Go service packages of the CLI. It returns stable
       error codes (`not_found`, `invalid_input`, `invalid_document`, `gate_failed`, `conflict`, `forbidden`). It applies
       the human-only authority limits.
@@ -86,7 +86,7 @@ items.
     - Specifications: [`mcp/README.md`](mcp/README.md), [`cli/README.md`](cli/README.md), [
       `project-mgr/wts/README.md`](project-mgr/wts/README.md)
 
-- Phase 5: Project Manager (`brevio pm`) (Post-MVP, can run in parallel with Phases 6 and 7)
+- Phase 5: Project Manager (`brevio pm`) (Post-MVP, can run in parallel with Phases 6 and 7) (NOT-STARTED: `WORK-ITEM-006`)
     - Build document scaffolding and management: `brevio pm init` (`prd.html`, `fsd.html`), `initiative add`,
       `epic add`, and `milestone add`. These documents have parent and child rollup lifecycles.
     - Build the dependency DAG (directed acyclic graph) in `.brevio/project-mgr/edges.jsonl`. Build these commands for
@@ -102,7 +102,7 @@ items.
     - Specifications: [`project-mgr/README.md`](project-mgr/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 6: Project Wiki (`brevio wiki`) (Post-MVP, can run in parallel with Phases 5 and 7)
+- Phase 6: Project Wiki (`brevio wiki`) (Post-MVP, can run in parallel with Phases 5 and 7) (NOT-STARTED: `WORK-ITEM-007`)
     - Build wiki bootstrap and indexing: `brevio wiki init` (5 core pages, `index.json`, and `index.html`),
       `wiki index`, and `wiki check`. The `wiki check` command covers schema validation, broken links, index drift, and
       git-based `review_due` detection.
@@ -117,7 +117,7 @@ items.
     - Specifications: [`docs/wiki/README.md`](docs/wiki/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 7: OpenAPI Domain (`brevio open-api`) (Post-MVP, can run in parallel with Phases 5 and 6)
+- Phase 7: OpenAPI Domain (`brevio open-api`) (Post-MVP, can run in parallel with Phases 5 and 6) (NOT-STARTED: `WORK-ITEM-008`)
     - Build a local OpenAPI 3.0 and 3.1 parser and validator. It supports relative `$ref` values inside `source/`. It
       rejects remote URLs and makes zero network calls.
     - Build the deterministic XHTML projection engine. It generates `catalog.json`, `catalog.html`, the API overviews,
@@ -131,7 +131,7 @@ items.
     - Specifications: [`docs/open-api/README.md`](docs/open-api/README.md), [`mcp/README.md`](mcp/README.md), [
       `static-ui/README.md`](static-ui/README.md)
 
-- Phase 8: Unified Static UI Polish, Cross-Domain Integrity & Release Hardening
+- Phase 8: Unified Static UI Polish, Cross-Domain Integrity & Release Hardening (NOT-STARTED: `WORK-ITEM-009`)
     - Build single-pane Static UI navigation (a rail or a drawer) that connects all four domains: Work Items, Project
       Manager, Wiki, and OpenAPI. Add light and dark M3 themes. Make sure that the UI works offline through `file://`.
       Add interactive dialogs: a diff viewer, a transcript viewer for conversation JSONL, and a telemetry dashboard.
@@ -168,3 +168,4 @@ These guidelines from [`guidelines/README.md`](guidelines/README.md) apply:
 |:-----------|:--------|:--------------------------------------------------------------------------------------------------------------|:-------------|
 | 2026-11-25 | 0.1.0   | Initial high-level build order across all `build-docs/` subsystems with MVP cut and post-MVP parallel tracks. | User request |
 | 2026-11-25 | 0.1.1   | Rewrote the prose in plain English. No change to the design.                                                  | User request |
+| 2026-12-03 | 0.1.2   | Added story naming and status to each phase.                                                                  | User request |
