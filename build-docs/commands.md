@@ -67,10 +67,13 @@ Source: [CLI specification](cli/README.md#output-and-exit-codes).
 
 | Command | Effect | Specification |
 | :--- | :--- | :--- |
-| `brevio work-item unit start --unit-id <id>` | Moves a unit to `converging`. If a dependency is not `verified` or a hold is present, the command fails. | [Intent Ledger](docs/work-items/intent-ledger.md) |
-| `brevio work-item unit verify --unit-id <id>` | Runs the verification contract of the unit and records the literal output. | [Intent Ledger](docs/work-items/intent-ledger.md) |
-| `brevio work-item unit complete --unit-id <id> --verdict <pass\|fail> --exit-code <n> --tokens <n> --duration-ms <n>` | Records the result and the metrics. A `fail` verdict returns the unit to remediation and raises `retries`. | [Intent Ledger](docs/work-items/intent-ledger.md) |
-| `brevio work-item ledger slice --unit-id <id>` | Prints the context slice of one unit. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item ledger sync --work-item <N>` | Adds the sub-intents and units of the plan documents to the ledger. Runs only while the intent is `formulating`. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item gate record --work-item <N> --gate <name> --verdict <pass\|fail> --approver <id>` | Records a gate verdict. A `human` gate also needs `--human-approve`. `brevio` computes the `feasibility` verdict. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item unit start --work-item <N> --unit-id <id> --writer <id>` | Moves a unit to `converging` and records the writer. If a dependency is not `verified` or a hold is present, the command fails. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item unit verify --work-item <N> --unit-id <id>` | Runs the verification contract of the unit and records the literal output. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item unit complete --work-item <N> --unit-id <id> --verdict <pass\|fail> --approver <id> --exit-code <n> --tokens <n> --duration-ms <n>` | Records the result, the approver, and the metrics. A `fail` verdict returns the unit to remediation and raises `retries`. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item sub-intent verify --work-item <N> --sub-intent <id>` | Runs the integration commands of the sub-intent and moves it to `verified` on a pass. | [Intent Ledger](docs/work-items/intent-ledger.md) |
+| `brevio work-item ledger slice --work-item <N> --unit-id <id>` | Prints the context slice of one unit. | [Intent Ledger](docs/work-items/intent-ledger.md) |
 | `brevio work-item hooks install` | Writes the `build-gate` hook templates into the project. | [CLI](cli/README.md#work-item-commands) |
 
 ### Work Tracking System (WTS)
@@ -151,9 +154,9 @@ The MCP server calls the same code as the CLI. Each tool returns JSON. Source: [
 | `brevio_query_doc` | `file`, and `xpath` or `jq` | `brevio doc query` |
 | `brevio_get_schema` | `doc_type` | `brevio doc schema` |
 | `brevio_validate_doc` | `file` | `brevio doc validate` |
-| `brevio_ledger_slice` | `unit_id` | `brevio work-item ledger slice` |
-| `brevio_update_unit` | `unit_id`, `action` (`start`, `verify`, `complete`), and for `complete`: `verdict`, `exit_code`, `tokens`, `duration_ms` | `brevio work-item unit start`, `verify`, `complete` |
-| `brevio_get_gate_state` | `unit_id` | None |
+| `brevio_ledger_slice` | `work_item`, `unit_id` | `brevio work-item ledger slice` |
+| `brevio_update_unit` | `work_item`, `unit_id`, `action` (`start`, `verify`, `complete`), and for `complete`: `verdict`, `exit_code`, `tokens`, `duration_ms` | `brevio work-item unit start`, `verify`, `complete` |
+| `brevio_get_gate_state` | `work_item`, `unit_id` | None |
 | `brevio_wts_list` | Optional `status`, `id` | `brevio wts list` |
 | `brevio_wts_add` | Work item fields | `brevio wts add` |
 | `brevio_wts_edit` | `id` and the fields to change | `brevio wts edit` |
@@ -196,7 +199,7 @@ This table shows which command group creates, changes, or reads each document fa
 
 | Document family | Commands that write it | Commands that read it |
 | :--- | :--- | :--- |
-| Work item intent package and intent ledger | `brevio wts start`, `brevio work-item unit ...` | `brevio work-item ledger slice`, `brevio doc query` |
+| Work item intent package and intent ledger | `brevio wts start`, `brevio work-item ledger sync`, `gate record`, `unit ...`, `sub-intent verify` | `brevio work-item ledger slice`, `brevio doc query` |
 | Backlog index and work item files | `brevio wts add`, `edit`, `remove` | `brevio wts list`, `check` |
 | Backlog view (`backlog.md`) | `brevio wts generate` | None |
 | PRD, FSD, epics, initiatives, milestones | `brevio pm init`, `epic add`, `initiative add`, `milestone add`, `gate` | `brevio pm graph`, `check`, `brevio doc query` |
@@ -213,3 +216,4 @@ This table shows which command group creates, changes, or reads each document fa
 | :--- | :--- | :--- | :--- |
 | 2026-11-04 | 0.1.0 | Initial consolidated list of CLI commands and MCP tools. | CLI, MCP, WTS, Project Manager, OpenAPI, and Wiki specifications |
 | 2026-11-25 | 0.1.1 | Rewrote the prose in plain English. No change to the design. | User request |
+| 2026-12-04 | 0.2.0 | Added `brevio work-item ledger sync`, `gate record`, and `sub-intent verify`, the `--work-item`, `--writer`, and `--approver` flags, and the `work_item` input of the MCP work item tools. | TOPIC-009 |

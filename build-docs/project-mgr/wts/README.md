@@ -289,7 +289,9 @@ Agents read `backlog.jsonl` with XML-free line queries. They read a work item fi
 | Epic | Work item | `Epic` metadata row. |
 | Requirement | Work item | `Implements` metadata row. |
 
-When `brevio wts start` seeds the intent package, WTS maps the work item as follows:
+`brevio wts start` creates the package directory `.brevio/work_items/{YYYYMMDDTHHMMSSZ}_{slug}/`. The slug is the
+work item slug with each hyphen turned into an underscore. When `brevio wts start` seeds the intent package, WTS maps the
+work item as follows:
 
 1. Sections 1 and 2 become `00_intent_spec.html`.
 2. Section 10 carries into the open questions of the intent specification.
@@ -319,6 +321,7 @@ When `brevio wts start` seeds the intent package, WTS maps the work item as foll
 
 | Date       | Version | Description                                                                                                                                  | Source |
 |:-----------|:--------|:---------------------------------------------------------------------------------------------------------------------------------------------|:-------|
+| 2026-12-04 | 0.4.1   | Defined the name of the package directory that `brevio wts start` creates. | TOPIC-009 |
 | 2026-12-03 | 0.4.0   | Added the `--confirm-skip` and `--human-approve` flags, the `sh -c` runner of the `DONE` gate, the WTS lock, and the stale lock warning of `check`. | TOPIC-008 |
 | 2026-11-25 | 0.3.3   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.3.2   | Updated the intent package mapping: invariants, boundary envelope, evidence, and the autonomy tier seed the solution strategy. One milestone selects the light layout. | TOPIC-007 |

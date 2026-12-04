@@ -62,7 +62,9 @@ brevio
 │   └── schema                 # Print the schema of a document type.
 ├── work-item
 │   ├── unit start | verify | complete
-│   ├── ledger slice
+│   ├── sub-intent verify
+│   ├── ledger sync | slice
+│   ├── gate record
 │   └── hooks install
 ├── wts
 │   ├── next-id | add | edit | remove | generate | list | check | start
@@ -133,11 +135,16 @@ These commands change the intent ledger of a work item. A worker agent never edi
 
 | Command | Effect |
 | :--- | :--- |
-| `brevio work-item unit start --unit-id <id>` | Moves a unit to `converging`. If a dependency is not `verified` or a hold is present, the command fails. |
-| `brevio work-item unit verify --unit-id <id>` | Runs the verification contract of the unit and records the literal output. |
-| `brevio work-item unit complete --unit-id <id> --verdict <pass\|fail> --exit-code <n> --tokens <n> --duration-ms <n>` | Records the result and the metrics. A `fail` verdict returns the unit to remediation and raises `retries`. |
-| `brevio work-item ledger slice --unit-id <id>` | Prints the context slice of one unit. |
+| `brevio work-item ledger sync --work-item <N>` | Adds the sub-intents and units of the plan documents to the ledger. Runs only while the intent is `formulating`. |
+| `brevio work-item gate record --work-item <N> --gate <name> --verdict <pass\|fail> --approver <id>` | Records a gate verdict. A `human` gate also needs `--human-approve`. For the `feasibility` gate, `brevio` computes the verdict. |
+| `brevio work-item unit start --work-item <N> --unit-id <id> --writer <id>` | Moves a unit to `converging` and records the writer. If a dependency is not `verified` or a hold is present, the command fails. |
+| `brevio work-item unit verify --work-item <N> --unit-id <id>` | Runs the verification contract of the unit and records the literal output. |
+| `brevio work-item unit complete --work-item <N> --unit-id <id> --verdict <pass\|fail> --approver <id> --exit-code <n> --tokens <n> --duration-ms <n>` | Records the result, the approver, and the metrics. A `fail` verdict returns the unit to remediation and raises `retries`. The approver must differ from the writer. |
+| `brevio work-item sub-intent verify --work-item <N> --sub-intent <id>` | Runs the integration commands of the sub-intent. On a pass with every unit `verified`, moves the sub-intent to `verified`. |
+| `brevio work-item ledger slice --work-item <N> --unit-id <id>` | Prints the context slice of one unit. |
 | `brevio work-item hooks install` | Writes the `build-gate` hook templates into the project. |
+
+Every `brevio work-item` command except `hooks install` takes `--work-item <N>` and finds the ledger through the `Runtime Directory` row of that work item. The flag `--human-approve` never comes from the MCP server.
 
 If `retries` exceeds the retry budget, the ledger places a `retry_budget_exceeded` hold. The next `brevio wts` status change reads the hold.
 
@@ -234,7 +241,7 @@ The [wiki specification](../docs/wiki/README.md#command-surface) defines the `br
 
 ## Concurrency and Atomic Writes
 
-- A command that changes a ledger takes the file lock `.brevio/work_items/{id}/.ledger.lock` before it reads the ledger.
+- A command that changes a ledger takes the file lock `.brevio/work_items/{id}/.ledger.lock` before it reads the ledger. The lock uses the same exclusive create, retries, backoff, and stale rule as the WTS lock.
 - The ledger carries `ledgerVersion`. A write must raise the version by one. If the versions do not match, the command retries with exponential backoff. After the last retry, the command exits with code `6`.
 - A command that changes more than one file writes each file to a temporary name and renames all files at the end.
 - Before a `brevio wts` command that writes reads the backlog index, it takes the lock `.brevio/wts/.wts.lock`. The [WTS specification](../project-mgr/wts/README.md#lock) defines the lock.
@@ -263,6 +270,7 @@ The file `.brevio/brevio.config.json` holds the project configuration. This vers
 
 | Date | Version | Description | Source |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | 0.6.0 | Added `ledger sync`, `gate record`, and `sub-intent verify`. Added the `--work-item`, `--writer`, and `--approver` flags of the `brevio work-item` commands and the retry policy of the ledger lock. | TOPIC-009 |
 | 2026-12-03 | 0.5.0 | Added the `--confirm-skip` and `--human-approve` flags of `brevio wts edit` and the WTS lock. | TOPIC-008 |
 | 2026-11-25 | 0.4.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-04 | 0.4.0 | Added the `brevio wiki` command group and the rule for hand edits of wiki pages. | TOPIC-002 |

@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Work Item ID** | `WORK-ITEM-003` |
-| **Status** | `IN_PROGRESS` |
+| **Status** | `DONE` |
 | **Priority** | `P1 - High` |
 | **Domain / Component** | `CLI` |
 | **Autonomy Tier** | `propose` |
@@ -15,7 +15,7 @@
 | **Runtime Directory** | — |
 | **Created Date** | 2026-12-03 |
 | **Active Date** | 2026-12-03 |
-| **Last Updated** | 2026-12-03 |
+| **Last Updated** | 2026-12-04 |
 
 > A work item is the parent of all intent-driven SDLC documents. This file holds the intent. The runtime intent
 > package (`00_intent_spec.html` through `07_review_findings.html`, sub-intents, and intent units) gets its initial
@@ -163,11 +163,11 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 
 ## 8. Definition of Done (DoD)
 
-- [ ] Every invariant holds (`INV-001` to `INV-005`).
-- [ ] Every evidence requirement passes (`EV-001` to `EV-004`).
-- [ ] Documentation is updated for the changes (`CLAUDE.md` lists the new packages and commands).
-- [ ] Pull request is reviewed, approved, and merged.
-- [ ] Status in this file is `DONE` and reflected in [`backlog.md`](backlog.md).
+- [x] Every invariant holds (`INV-001` to `INV-005`).
+- [x] Every evidence requirement passes (`EV-001` to `EV-004`).
+- [x] Documentation is updated for the changes (`CLAUDE.md` lists the new packages and commands).
+- [x] Pull request is reviewed, approved, and merged.
+- [x] Status in this file is `DONE` and reflected in [`backlog.md`](backlog.md).
 
 ---
 
@@ -210,3 +210,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-03** (@samsassin): PLANNED -> READY. All five invariants and all four evidence requirements have commands. All open questions are resolved.
 - **2026-12-03** (@samsassin): READY -> IN_PROGRESS. The runtime intent package is not seeded yet, because `brevio wts start` comes in Phase 3.
 - **2026-12-03** (@samsassin): Accepted the [implementation plan](../build-work/WORK-ITEM-003_implementation-plan.md) and resolved its six flagged concerns.
+- **2026-12-04** (@samsassin): IN_PROGRESS -> DONE — Override confirmed: skipped standard progression (IN_REVIEW). The user confirmed that every invariant holds, every evidence requirement passes, and every Definition of Done item is met.

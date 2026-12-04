@@ -13,7 +13,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | Total Work Items | Backlog | Planned | Ready | In Progress | In Review | Done | Blocked |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| 4 | 0 | 0 | 1 | 0 | 0 | 3 | 0 |
 
 ---
 
@@ -23,7 +23,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | ID | Title | Status | Priority | Domain | Autonomy Tier | Assignee | Target Release | Active | Last Updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---:|:---|
-| [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md) | Work Tracking System and `brevio wts` Commands | `IN_PROGRESS` | `P1` | `CLI` | `propose` | Unassigned | `v0.1.0` | 2026-12-03 | 2026-12-03 |
+| [`WORK-ITEM-004`](WORK-ITEM-004_intent-ledger-engine-and-brevio-work-item-commands.md) | Intent Ledger Engine and `brevio work-item` Commands | `READY` | `P1` | `Work Items` | `propose` | Unassigned | `v0.1.0` | 2026-12-04 | 2026-12-04 |
 
 ---
 
@@ -33,6 +33,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 |:---|:---|:---|:---|:---|:---|:---|
 | [`WORK-ITEM-001`](WORK-ITEM-001_go-project-skeleton-and-brevio-init-command.md) | Go Project Skeleton and brevio init Command | `CLI` | `propose` | `DONE` | 2026-11-04 | `v0.1.0` |
 | [`WORK-ITEM-002`](WORK-ITEM-002_core-document-engine-and-brevio-doc-commands.md) | Core Document Engine and brevio doc Commands | `Core` | `propose` | `DONE` | 2026-12-03 | `v0.1.0` |
+| [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md) | Work Tracking System and `brevio wts` Commands | `CLI` | `propose` | `DONE` | 2026-12-04 | `v0.1.0` |
 
 ---
 
