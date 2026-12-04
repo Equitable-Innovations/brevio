@@ -226,6 +226,8 @@ shows the blocking issue counter and navigation links back to [`01_solution_stra
 
 ### 3.2. Executive Verification Strategy & Completion Definition
 
+Section id: `verification-strategy`.
+
 States the overall verification philosophy. It also sets the clear, objective definition of "100% complete" for the
 work item:
 
@@ -249,6 +251,8 @@ work item:
 
 ### 3.3. Evidence & Acceptance Criteria Verification Matrix
 
+Section id: `evidence-matrix`. It holds the table `evidence-matrix-table`.
+
 The authoritative 1:1 traceability registry. It maps every evidence requirement ID from
 [`01_solution_strategy.html`](solution-strategy.md) and every unit acceptance criterion to concrete verification
 commands, automated test assertions, and pass/fail evidence:
@@ -257,6 +261,8 @@ commands, automated test assertions, and pass/fail evidence:
   `03_intent_verification.html` fails the feasibility check with `blocking-issues-count >= 1`.
 
 ### 3.4. Multi-Level Testing Pyramid & Verification Command Suites
+
+Section id: `test-suites`. It holds the element `e2e-command-suite`.
 
 Structures verification across the testing pyramid. It details verbatim terminal commands, execution contexts, and
 deterministic output parsing rules:
@@ -290,6 +296,8 @@ deterministic output parsing rules:
 
 ### 3.5. Non-Functional, Security, Invariant & Code Quality Gates
 
+Section id: `quality-gates`. It holds the tables `quality-gates-table` and `invariant-monitors-table`.
+
 Makes sure that the code meets architectural, security, and maintainability baselines, and that every declared invariant
 holds:
 
@@ -303,6 +311,8 @@ holds:
 
 ### 3.6. Edge Case, Negative & Boundary Verification
 
+Section id: `edge-case-verification`.
+
 Records verification of the negative paths, error handling, adversarial inputs, and edge cases cataloged in [
 `02_intent_decomposition.html`](intent-decomposition.md):
 
@@ -315,6 +325,8 @@ Records verification of the negative paths, error handling, adversarial inputs, 
 
 ### 3.7. Sub-Intent & Unit Verification Roll-up Audit
 
+Section id: `rollup-audit`.
+
 Evaluates the roll-up integrity across the execution hierarchy of the work item. For `03_intent_verification.html` to
 reach a `pass` verdict, all underlying sub-intent and unit verifications must pass.
 
@@ -323,6 +335,8 @@ reach a `pass` verdict, all underlying sub-intent and unit verifications must pa
 
 ### 3.8. Manual Verification & Human Sign-Off Protocol
 
+Section id: `manual-verification`. It holds the table `manual-checks-table`.
+
 Covers the verification steps that require human sensory inspection, exploratory testing, UX review, or compliance
 sign-off.
 
@@ -330,6 +344,8 @@ sign-off.
   approval.
 
 ### 3.9. Defect Remediation Log & Gating Verdict
+
+Section id: `remediation-verdict`.
 
 The formal gating verdict that authorizes work item transitions, together with the defect remediation history:
 
@@ -450,6 +466,7 @@ graph TD
 
 | Date       | Version | Description                                                                                                                                                                                                                                                                                     | Source                |
 |:-----------|:--------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------|
+| 2026-12-04 | 1.3.0   | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 1.2.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 1.2.0   | Evidence requirements and invariants now come from the solution strategy. Acceptance criteria come from the unit specifications. | TOPIC-007 |
 | 2026-10-31 | 1.1.0   | Renamed to Intent Verification. Replaced the pre-execution stage with the feasibility stage, mapped evidence requirements and invariants to commands, added invariant monitors, gate types, and literal-output evidence. | TOPIC-005 |

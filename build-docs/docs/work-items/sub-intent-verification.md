@@ -152,6 +152,8 @@ specification.
 
 ### 3.2. Sub-Intent Verification Verdict & Gating Decision
 
+Section id: `verification-verdict`.
+
 This section is the executive evaluation that controls the work item lifecycle:
 
 - Formal Verdict: A chip or banner that is easy to see. It shows `PASS` (go to the next sub-intent), `FAIL` (block
@@ -162,6 +164,8 @@ This section is the executive evaluation that controls the work item lifecycle:
   stability.
 
 ### 3.3. Unit Manifest Execution & Verdict Rollup
+
+Section id: `unit-rollup`. It holds the table `unit-rollup-table`.
 
 This section collects the status and validation verdicts of all atomic units that `sub_intent_spec.html` defines:
 
@@ -175,6 +179,8 @@ This section collects the status and validation verdicts of all atomic units tha
 
 ### 3.4. Integration Command Execution & Deterministic Output Parsing
 
+Section id: `integration-commands`.
+
 This section records the end-to-end integration test commands that ran across all sub-intent deliverables:
 
 - Command Line Strings: The exact terminal commands that ran (for example, `mvn verify -Pmigration-tests`).
@@ -185,6 +191,8 @@ This section records the end-to-end integration test commands that ran across al
 
 ### 3.5. Boundary Invariant & "Do Not Touch" Compliance Audit
 
+Section id: `boundary-audit`.
+
 This section is an automated compliance check of repository integrity:
 
 - Protected File Audit: Asserts that zero files in the sub-intent or global "do not touch" manifests changed.
@@ -192,6 +200,8 @@ This section is an automated compliance check of repository integrity:
 - Git Tree Audit: Makes sure that git status is clean and that all changed files are in authorized directories.
 
 ### 3.6. Sub-Intent Edge Case & Negative Suite Verification
+
+Section id: `edge-case-verification`.
 
 This section records the tests of all edge cases and boundary hazards that `sub_intent_spec.html` listed:
 
@@ -201,6 +211,8 @@ This section records the tests of all edge cases and boundary hazards that `sub_
 - Rollback Drills: Assert that migration down-scripts or rollback procedures are idempotent.
 
 ### 3.7. Remediation & Defect Resolution Log
+
+Section id: `remediation-log`.
 
 If a sub-intent verification verdict is `fail` or `warn`, this section records the specific remediation approach:
 
@@ -251,6 +263,7 @@ Orchestrators, harness lifecycle runners, and reporting agents use targeted XPat
 
 | Date       | Version | Description                                                                                                                                                                                              | Source                           |
 |:-----------|:--------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.3.0   | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 0.2.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-10-31 | 0.2.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |
 | 2026-09-06 | 0.1.0   | Initial canonical sub-intent validation specification (`sub_intent_verification.html`) defining automated gating verdicts, unit rollups, integration command parsing, boundary compliance audits, and XPath queries. | [Work Item Documents](README.md) |

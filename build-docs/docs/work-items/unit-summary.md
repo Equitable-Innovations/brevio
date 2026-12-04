@@ -163,6 +163,8 @@ chip (`success`, `failed`). It also shows the commit hash chip, the duration, an
 
 ### 3.2. Unit Execution Outcome & Verdict Summary
 
+Section id: `execution-outcome`.
+
 This section is the executive summary of the completed atomic work:
 
 - Verdict Banner: A high-contrast indicator that shows `SUCCESS` or `FAILED`.
@@ -171,6 +173,8 @@ This section is the executive summary of the completed atomic work:
 - Precondition vs. Postcondition State: Proof that the file system reached the expected postconditions.
 
 ### 3.3. File Modification Manifest & Diff Metrics
+
+Section id: `file-manifest`. It holds the table `file-diff-table`.
 
 This section gives a detailed breakdown of the source code changes:
 
@@ -183,6 +187,8 @@ This section gives a detailed breakdown of the source code changes:
 
 ### 3.4. Git Commit & Repository State
 
+Section id: `git-state`.
+
 This section records the version control metadata for the change:
 
 - Git Commit Hash: The full 40-character SHA and the short hash.
@@ -192,6 +198,8 @@ This section records the version control metadata for the change:
 
 ### 3.5. Verification & Assertion Rollup
 
+Section id: `verification-rollup`.
+
 This section summarizes the validation results that `verification.html` records:
 
 - Process Exit Code: Makes sure that all terminal commands returned exit code `0`.
@@ -200,12 +208,16 @@ This section summarizes the validation results that `verification.html` records:
 
 ### 3.6. Context & "Do Not Touch" Compliance Sign-off
 
+Section id: `boundary-compliance`.
+
 This section audits and proves that the work stayed inside its context boundaries:
 
 - Boundary Compliance: A statement that zero files outside `target-files` were touched.
 - "Do Not Touch" Sign-off: An assertion that all protected files and frozen API signatures stayed untouched.
 
 ### 3.7. Edge Case Satisfaction Audit
+
+Section id: `edge-case-audit`.
 
 This section compares each edge case that `intent_unit_spec.html` listed (`EC-001` through `EC-004`) with the verified
 outcomes:
@@ -214,6 +226,8 @@ outcomes:
   states.
 
 ### 3.8. Token & Execution Telemetry Summary
+
+Section id: `telemetry`.
 
 This section links the execution cost and latency telemetry:
 
@@ -266,6 +280,7 @@ fragments:
 
 | Date       | Version | Description                                                                                                                                                                                                              | Source                           |
 |:-----------|:--------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------|
+| 2026-12-04 | 0.4.0   | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 0.3.1   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-10-31 | 0.3.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |
 | 2026-09-06 | 0.2.0   | Integrated `intent.diff` reference in file structure, metadata header (`diff-ref`), and artifact links.                                                                                                                    | [Work Item Documents](README.md) |

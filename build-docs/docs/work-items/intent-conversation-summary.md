@@ -199,6 +199,8 @@ back to [`02_intent_decomposition.html`](intent-decomposition.md) and
 
 ### 3.2. Executive Planning Dialogue Synthesis & Decision Log
 
+Section id: `dialogue-synthesis`. It holds the table `decisions-table`.
+
 This section summarizes the main path of the planning session. It explains how the user requirements became a validated
 engineering roadmap:
 
@@ -225,6 +227,8 @@ engineering roadmap:
 
 ### 3.3. High-Level Planning Telemetry & Metrics Rollup
 
+Section id: `planning-telemetry`.
+
 This section shows a scorecard of planning economics for executives. It shows high-level KPIs that link directly to
 [`06_intent_conversation_metrics.json`](intent-conversation-metrics.md):
 
@@ -246,6 +250,8 @@ This section shows a scorecard of planning economics for executives. It shows hi
   window of 10%–25%.
 
 ### 3.4. LLM Conversational Performance & Trajectory Analysis
+
+Section id: `trajectory-analysis`.
 
 This section gives a strict qualitative and quantitative evaluation of how well the planning session worked as an LLM
 conversation:
@@ -269,6 +275,8 @@ conversation:
 
 ### 3.5. Conversational Friction & Inefficiency Post-Mortem
 
+Section id: `conversational-friction`.
+
 This section supports continuous improvement of the harness. It audits all friction points and small inefficiencies in
 the dialogue honestly:
 
@@ -281,6 +289,8 @@ the dialogue honestly:
        payload did not include the foreign key relationships of the tables.
 
 ### 3.6. Suggested Improvements to AI Components
+
+Section id: `ai-component-improvements`.
 
 This section uses the analysis of conversation performance and friction. It gives specific architecture recommendations
 that teams can act on, to improve the AI components that took part, for future work items.
@@ -346,6 +356,8 @@ that teams can act on, to improve the AI components that took part, for future w
       above 85% across all planning turns.
 
 ### 3.7. Downstream Execution Handoff & Plan Approval Sign-off
+
+Section id: `execution-handoff`.
 
 This section is the formal sign-off that authorizes the move from planning to execution:
 
@@ -436,6 +448,7 @@ graph TD
 
 | Date       | Version | Description                                                                                                                                                                                                                                          | Source                |
 |:-----------|:--------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------|
+| 2026-12-04 | 1.3.0 | Added a section id to each section, so that the template and `brevio doc new` give every section a fixed id. | TOPIC-010 |
 | 2026-11-25 | 1.2.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 1.2.0 | Updated the roles of the intent specification and the solution strategy. | TOPIC-007 |
 | 2026-10-31 | 1.1.0 | Moved to the intent-based document set: intent, sub-intent, and unit terminology, convergence states, required target scope, and evidence requirement IDs. | TOPIC-005 |

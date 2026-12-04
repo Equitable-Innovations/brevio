@@ -31,7 +31,7 @@ The CLI covers these items:
 
 - The command tree and the flags that all commands share.
 - The output format and the exit codes.
-- Commands that read and query documents, and make sure that documents are valid.
+- Commands that read and query documents, make sure that documents are valid, and write empty document skeletons.
 - Commands that change work items, the backlog, and project management documents.
 - Commands that add OpenAPI sources and generate OpenAPI documents.
 - The command that starts the MCP server.
@@ -59,7 +59,8 @@ brevio
 ├── doc
 │   ├── query                  # Run an XPath or JSON query on one document.
 │   ├── validate               # Make sure that a document follows its schema.
-│   └── schema                 # Print the schema of a document type.
+│   ├── schema                 # Print the schema of a document type.
+│   └── new                    # Write an empty skeleton of a document type.
 ├── work-item
 │   ├── unit start | verify | complete
 │   ├── sub-intent verify
@@ -126,6 +127,17 @@ With `--format json`, a command prints one JSON object or one JSON object per li
 | `brevio doc query --file <path> --jq <expression>` | Prints the result of a JSON query on a JSON or JSONL file. |
 | `brevio doc validate --file <path>` | Makes sure that the document is well-formed XML and carries the seven baseline tags. |
 | `brevio doc schema --type <doc-type>` | Prints the schema of a document type. |
+| `brevio doc new --type <doc-type> --file <path> --doc-id <id> [--meta <name>=<value>]... [--force]` | Writes an empty skeleton of a Work Items XHTML document type. |
+
+The `doc` commands need no workspace. `brevio doc new` is the only `doc` command that writes a file. It follows these rules:
+
+- `--type` accepts the Work Items XHTML document types. Any other type exits with code `2` and names the accepted types.
+- `--doc-id` is required. The other baseline tags get defaults: `doc-type` is the type key, `schema-version` comes from the schema registry, `domain` is `work-items`, `status` is `pending`, and `created-at` and `updated-at` are the current UTC time.
+- The skeleton holds every domain tag of the type with `content=""`. The repeatable `--meta <name>=<value>` fills a tag. A name that is not a domain tag of the type exits with code `2`.
+- The skeleton holds every section of the type with its id, its heading, and its empty structure. The [Static UI specification](../static-ui/README.md#document-templates-specification) defines the skeleton content.
+- If the parent directory of `--file` is missing, the command exits with code `2`. If the file exists, the command exits with code `2`, unless `--force` is set, which replaces the file. The write is atomic.
+- With `--format json`, the command prints `{"file": "<path>", "type": "<doc-type>", "doc_id": "<id>"}`. With `--format text`, it prints the path.
+- The MCP tool for `doc new` takes the same inputs, including `force`.
 
 ---
 
@@ -270,6 +282,7 @@ The file `.brevio/brevio.config.json` holds the project configuration. This vers
 
 | Date | Version | Description | Source |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | 0.7.0 | Added `brevio doc new` and its rules. The `doc` group now also writes document skeletons. | TOPIC-010 |
 | 2026-12-04 | 0.6.0 | Added `ledger sync`, `gate record`, and `sub-intent verify`. Added the `--work-item`, `--writer`, and `--approver` flags of the `brevio work-item` commands and the retry policy of the ledger lock. | TOPIC-009 |
 | 2026-12-03 | 0.5.0 | Added the `--confirm-skip` and `--human-approve` flags of `brevio wts edit` and the WTS lock. | TOPIC-008 |
 | 2026-11-25 | 0.4.1 | Rewrote the prose in plain English. No change to the design. | User request |

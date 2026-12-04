@@ -91,7 +91,7 @@ Conditions that must stay true before, during, and after convergence. If an inva
 - [ ] Go unit tests for each item, with fixtures under `testdata/`.
 
 ### Out of Scope
-- The Work Items M3 Static UI templates (intent, strategy, decomposition and ledger, sub-intent, unit, review findings, lessons, conversation, and metrics views). A follow-up work item adds them. The documents of this work item use the existing M3 base shell from `internal/xhtml/`.
+- The Work Items M3 Static UI templates (intent, strategy, decomposition, sub-intent, unit, review findings, and lessons). [`WORK-ITEM-005`](WORK-ITEM-005_work-items-static-ui-templates-and-brevio-doc-new.md) adds them. The ledger, conversation, and metrics views wait for Phase 8. The documents of this work item use the existing M3 base shell from `internal/xhtml/`.
 - The MCP Work Item tools, `brevio_wts_start`, and `brevio assets install`. Phase 4 adds them.
 - The propagation of ledger holds to the WTS `BLOCKED` status and to the milestone Convergence gates. Phase 5 adds it.
 - The migration of this repository from `backlog/` to `.brevio/wts/`.
@@ -183,7 +183,7 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 ## 9. Dependencies & Blockers
 
 - **Prerequisites**: [`WORK-ITEM-001`](WORK-ITEM-001_go-project-skeleton-and-brevio-init-command.md) (`DONE`), [`WORK-ITEM-002`](WORK-ITEM-002_core-document-engine-and-brevio-doc-commands.md) (`DONE`), [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md). `TOPIC-009` must graduate before `READY`.
-- **Enables**: The follow-up Work Items Static UI work item. Phase 4 (the MCP Work Item tools, `brevio_wts_start`, and the MVP launch cut). Phase 5 (hold propagation to WTS and the milestone gates).
+- **Enables**: [`WORK-ITEM-005`](WORK-ITEM-005_work-items-static-ui-templates-and-brevio-doc-new.md) (Work Items Static UI templates). Phase 4 (the MCP Work Item tools, `brevio_wts_start`, and the MVP launch cut). Phase 5 (hold propagation to WTS and the milestone gates).
 - **External Dependencies**: The `cobra` library. A POSIX `sh` on the `PATH` for `unit verify`. Claude Code, which reads the hooks in `.claude/settings.json`.
 
 ---
@@ -219,3 +219,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-04** (@samsassin): Wrote the `EV-003` command over the fixture `internal/workitem/testdata/e2e/`. Opened a question on the sub-intent row format of `sub-intent-breakdown`.
 - **2026-12-04** (@samsassin): `TOPIC-009` amended with the sub-intent row format and the missing unit fields. All open questions are resolved.
 - **2026-12-04** (@samsassin): PLANNED -> READY. All five invariants and all five evidence requirements have commands. All open questions are resolved.
+- **2026-12-04** (@samsassin): Linked the Static UI templates to [`WORK-ITEM-005`](WORK-ITEM-005_work-items-static-ui-templates-and-brevio-doc-new.md).
