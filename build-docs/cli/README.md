@@ -151,7 +151,7 @@ The [WTS specification](../project-mgr/wts/README.md#command-surface) defines th
 | :--- | :--- |
 | `brevio wts next-id` | Prints the next free work item identifier. |
 | `brevio wts add` | Creates a work item file and a backlog record. |
-| `brevio wts edit` | Changes fields of a record and applies the gates. |
+| `brevio wts edit` | Changes fields of a record and applies the gates. The flag `--confirm-skip` allows a status jump that skips a state. The flag `--human-approve` approves the `human-gate` invariants of the `DONE` gate. |
 | `brevio wts remove` | Deletes a record and, by default, its file. |
 | `brevio wts generate` | Rebuilds `backlog.md`. |
 | `brevio wts list` | Prints records as JSON lines. |
@@ -237,6 +237,7 @@ The [wiki specification](../docs/wiki/README.md#command-surface) defines the `br
 - A command that changes a ledger takes the file lock `.brevio/work_items/{id}/.ledger.lock` before it reads the ledger.
 - The ledger carries `ledgerVersion`. A write must raise the version by one. If the versions do not match, the command retries with exponential backoff. After the last retry, the command exits with code `6`.
 - A command that changes more than one file writes each file to a temporary name and renames all files at the end.
+- Before a `brevio wts` command that writes reads the backlog index, it takes the lock `.brevio/wts/.wts.lock`. The [WTS specification](../project-mgr/wts/README.md#lock) defines the lock.
 
 ---
 
@@ -262,6 +263,7 @@ The file `.brevio/brevio.config.json` holds the project configuration. This vers
 
 | Date | Version | Description | Source |
 | :--- | :--- | :--- | :--- |
+| 2026-12-03 | 0.5.0 | Added the `--confirm-skip` and `--human-approve` flags of `brevio wts edit` and the WTS lock. | TOPIC-008 |
 | 2026-11-25 | 0.4.1 | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-04 | 0.4.0 | Added the `brevio wiki` command group and the rule for hand edits of wiki pages. | TOPIC-002 |
 | 2026-11-04 | 0.3.0 | Added the `brevio open-api` command group. | TOPIC-003 |

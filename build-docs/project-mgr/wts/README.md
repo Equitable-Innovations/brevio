@@ -122,8 +122,14 @@ flowchart LR
 | Transition | Gate |
 | :--- | :--- |
 | To `READY` | The work item has at least one invariant with a command, and at least one evidence requirement with a command. |
-| To `DONE` | Every invariant holds and every evidence requirement passes. |
-| Any jump that skips a state | The command asks for confirmation before it continues. |
+| To `DONE` | Every invariant holds and every evidence requirement passes. WTS runs each command. If the work item has a `human-gate` invariant, the caller must also set `--human-approve`. |
+| Any jump that skips a state | The caller must set `--confirm-skip`. |
+
+If a gate fails, `brevio wts edit` exits with code `4` and changes nothing. The command never prompts, so it works the same in a terminal, in CI, and through MCP.
+
+The `DONE` gate runs each invariant command and each evidence command with `sh -c`, from the workspace root. If a command exits with code `0`, it passes. The gate needs a POSIX `sh` on the `PATH`. On Windows, Git Bash gives `sh`. If `sh` is missing, the gate fails and names the missing program.
+
+`--human-approve` adds to the command results. It does not replace them. A `human-gate` invariant whose command fails stops `DONE`, also with the flag. The MCP tool `brevio_wts_edit` has no parameter for `--human-approve`.
 
 ### Date Stamps
 
@@ -242,6 +248,19 @@ The `check` command reports each of these conditions:
 - The `Prerequisites` and `Enables` lists in section 9 of a file differ from the edges in `.brevio/project-mgr/edges.jsonl`.
 - The `epic` field names an epic that does not exist.
 
+If the lock file `.brevio/wts/.wts.lock` is older than 10 minutes, `check` also prints a stale lock warning. The warning does not change the exit code.
+
+### Lock
+
+A `brevio wts` command that writes takes the lock `.brevio/wts/.wts.lock` before it reads `backlog.jsonl`.
+
+1. The command creates the lock file with an exclusive create. The file holds the process ID and the start time.
+2. If the file exists, the command waits and tries again. It tries again three times. The first wait is 100 ms, and each later wait is twice as long.
+3. If the third retry fails, the command exits with code `6` and names the lock file.
+4. At the end of the command, also after an error, the command deletes the lock file.
+
+A crash can leave a stale lock. A person deletes a stale lock. No command deletes it automatically.
+
 ---
 
 ## Agent Surface
@@ -300,6 +319,7 @@ When `brevio wts start` seeds the intent package, WTS maps the work item as foll
 
 | Date       | Version | Description                                                                                                                                  | Source |
 |:-----------|:--------|:---------------------------------------------------------------------------------------------------------------------------------------------|:-------|
+| 2026-12-03 | 0.4.0   | Added the `--confirm-skip` and `--human-approve` flags, the `sh -c` runner of the `DONE` gate, the WTS lock, and the stale lock warning of `check`. | TOPIC-008 |
 | 2026-11-25 | 0.3.3   | Rewrote the prose in plain English. No change to the design. | User request |
 | 2026-11-25 | 0.3.2   | Updated the intent package mapping: invariants, boundary envelope, evidence, and the autonomy tier seed the solution strategy. One milestone selects the light layout. | TOPIC-007 |
 | 2026-11-04 | 0.3.1   | Removed `SDK/API` from the domain list. | TOPIC-004 |

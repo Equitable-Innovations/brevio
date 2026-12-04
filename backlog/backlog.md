@@ -13,7 +13,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | Total Work Items | Backlog | Planned | Ready | In Progress | In Review | Done | Blocked |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 3 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
 
 ---
 
@@ -23,7 +23,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 
 | ID | Title | Status | Priority | Domain | Autonomy Tier | Assignee | Target Release | Active | Last Updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---:|:---|
-| [`WORK-ITEM-002`](WORK-ITEM-002_core-document-engine-and-brevio-doc-commands.md) | Core Document Engine and brevio doc Commands | `READY` | `P1` | `Core` | `propose` | Unassigned | `v0.1.0` | 2026-12-03 | 2026-12-03 |
+| [`WORK-ITEM-003`](WORK-ITEM-003_work-tracking-system-and-brevio-wts-commands.md) | Work Tracking System and `brevio wts` Commands | `READY` | `P1` | `CLI` | `propose` | Unassigned | `v0.1.0` | 2026-12-03 | 2026-12-03 |
 
 ---
 
@@ -32,6 +32,7 @@ For the work item lifecycle, the format standards, and the execution workflows, 
 | ID | Title | Domain | Autonomy Tier | Resolution | Completed Date | Target Release |
 |:---|:---|:---|:---|:---|:---|:---|
 | [`WORK-ITEM-001`](WORK-ITEM-001_go-project-skeleton-and-brevio-init-command.md) | Go Project Skeleton and brevio init Command | `CLI` | `propose` | `DONE` | 2026-11-04 | `v0.1.0` |
+| [`WORK-ITEM-002`](WORK-ITEM-002_core-document-engine-and-brevio-doc-commands.md) | Core Document Engine and brevio doc Commands | `Core` | `propose` | `DONE` | 2026-12-03 | `v0.1.0` |
 
 ---
 
