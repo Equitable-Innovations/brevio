@@ -12,7 +12,7 @@
 | **Target Milestone** | `v0.1.0` |
 | **Related Topic(s)** | None |
 | **Target Build-Doc(s)** | [`build-docs/build-order.md`](../build-docs/build-order.md) (Phase 1), [`build-docs/cli/README.md`](../build-docs/cli/README.md), [`build-docs/docs/README.md`](../build-docs/docs/README.md), [`build-docs/document-types.md`](../build-docs/document-types.md), [`build-docs/metadata-elements.md`](../build-docs/metadata-elements.md), [`build-docs/static-ui/README.md`](../build-docs/static-ui/README.md) |
-| **Runtime Directory** | — |
+| **Runtime Directory** | None |
 | **Created Date** | 2026-12-03 |
 | **Active Date** | 2026-12-03 |
 | **Last Updated** | 2026-12-03 |
@@ -72,12 +72,14 @@ Conditions that must stay true before, during, and after convergence. If an inva
 - [ ] A schema registry that holds the 46 document types from `document-types.md`. Each XHTML type carries the baseline rules: required tags, the `domain` values, the `status` enum, SemVer for `schema-version`, and ISO-8601 for `created-at` and `updated-at`.
 - [ ] `brevio doc validate --file <path>`. It exits with code `0` for a valid document and with code `3` for an invalid document. The output names each problem.
 - [ ] `brevio doc query --file <path> --xpath <expression>` for XHTML, and `brevio doc query --file <path> --jq <expression>` for JSON and JSONL.
-- [ ] `brevio doc schema --type <doc-type>`. An unknown type exits with code `2`.
+- [ ] `brevio doc schema --type <doc-type>`. An unknown type exits with code `2`. The key of a type is its `doc-type` value. The 14 types with no `doc-type` use the kebab-case form of the type name as the key, for example `intent-ledger`.
+- [ ] Two steps in `.github/workflows/ci.yml` that run the commands of `INV-002` and `INV-004`.
 - [ ] The zero-build M3 Universal Base Shell as an embedded Go template. A rendered shell with the baseline tags passes `brevio doc validate`.
 - [ ] The shell starts with `<!DOCTYPE html>` and has no XML declaration. It keeps the remote font and `@material/web` URLs from the specification.
 - [ ] Go unit tests for each item, with fixtures under `testdata/`.
 
 ### Out of Scope
+- A `doc-type` for the Traceability Matrix (type 40). Until a topic gives it one, `brevio doc validate` treats `traceability.html` as a document of an unregistered type.
 - Atomic multi-file writes, file locks, and optimistic concurrency (exit code `6`). A later work item adds them with the first command that writes documents.
 - Per-type tag rules beyond the baseline. They wait for a topic that resolves the "Open Inconsistencies" in `metadata-elements.md`.
 - Domain-specific Static UI templates (Work Items, Project Manager, Wiki, OpenAPI).
@@ -103,7 +105,7 @@ Conditions that must stay true before, during, and after convergence. If an inva
 | ID | Observable Outcome | Verification Command |
 | :--- | :--- | :--- |
 | `EV-001` | `brevio doc validate` exits with code `0` for a valid XHTML document. It exits with code `3` for a document with a missing baseline tag. It also exits with code `3` for a malformed document and for a bad `status` value. | `go build -o bin/brevio ./cmd/brevio && ./bin/brevio doc validate --file internal/doc/testdata/valid.html && for f in missing-doc-id malformed bad-status; do ./bin/brevio doc validate --file internal/doc/testdata/$f.html; test $? -eq 3 \|\| exit 1; done` |
-| `EV-002` | `brevio doc query` prints only the requested fragment. An XPath query reads one `<meta>` value from an XHTML file. A jq query reads one field from each line of a JSONL file. | `./bin/brevio doc query --file internal/doc/testdata/valid.html --xpath "/html/head/meta[@name='status']/@content" \| grep -qx completed && ./bin/brevio doc query --file backlog/backlog.jsonl --jq '.id' \| grep -q WORK-ITEM-001` |
+| `EV-002` | `brevio doc query` prints only the requested fragment. An XPath query reads one `<meta>` value from an XHTML file. A jq query reads one field from each line of a JSONL file. | `./bin/brevio doc query --file internal/doc/testdata/valid.html --xpath "/html/head/meta[@name='status']/@content" --format text \| grep -qx completed && ./bin/brevio doc query --file backlog/backlog.jsonl --jq '.id' \| grep -q WORK-ITEM-001` |
 | `EV-003` | `brevio doc schema` prints the schema of a known type as JSON, with the seven baseline tags. An unknown type exits with code `2`. | `./bin/brevio doc schema --type intent-spec --format json \| grep -q '"doc-id"' && { ./bin/brevio doc schema --type no-such-type; test $? -eq 2; }` |
 | `EV-004` | All Go tests pass. The tests cover workspace discovery and the configuration loader. They also cover the meta tag round trip and the validation of a rendered base shell. | `go test ./...` |
 
@@ -125,6 +127,7 @@ Conditions that must stay true before, during, and after convergence. If an inva
   - `internal/doc/`: the validate, query, and schema services, with `testdata/`.
   - `internal/cli/`: the `doc` command group.
   - `go.mod` and `go.sum`.
+  - `.github/workflows/ci.yml`: the steps for `INV-002` and `INV-004`.
 - **Data Models / Schemas**: The seven baseline `<meta>` tags, the 46 document types, the `status` and `domain` enums, the `brevio doc` command output in text and JSON, and `.brevio/brevio.config.json`.
 
 ### 6.2 Token Optimization & Performance
@@ -178,6 +181,9 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 | The base shell loads fonts and `@material/web` from remote URLs in the browser. Phase 8 asks for offline use through `file://`. Does the shell keep the remote URLs for now? | `resolved` | @samsassin | Yes. Offline assets wait for Phase 8. |
 | `github.com/antchfx/xmlquery` imports `net/http` for its `LoadURL` function. `INV-002` scans only the code of this repository. Is that enough, or must the binary contain no `net/http` code? | `resolved` | @samsassin | The repository scan is enough. If repository code calls `LoadURL`, `INV-002` also fails. |
 | No command in this work item uses workspace discovery or the configuration loader, because the `doc` commands take `--file`. Does guideline 2 (YAGNI) mean that they move to the WTS work item, which is their first consumer? | `resolved` | @samsassin | No. They stay in this work item, as Phase 1 of the build order lists them. |
+| In a pipe, the default format is `json`. The XPath part of `EV-002` then prints `{"match":"completed"}`, and `grep -qx completed` fails. How does `EV-002` get the plain value? | `resolved` | @samsassin | `EV-002` adds `--format text` to the XPath command. The JSON output stays as the CLI specification requires. |
+| `brevio doc schema --type` takes a `doc-type`, but 14 of the 46 types have none. The Traceability Matrix is XHTML and has no `doc-type`. What key do these types use? | `resolved` | @samsassin | The kebab-case form of the type name, for example `intent-ledger`. A later topic gives the Traceability Matrix a `doc-type`. |
+| `INV-002` and `INV-004` use `ci-gate`, but the CI workflow runs only build, vet, and test. Does this work item change `ci.yml`? | `resolved` | @samsassin | Yes. Two steps run the commands of `INV-002` and `INV-004`. |
 
 ---
 
@@ -187,3 +193,4 @@ Verifiable milestones that give the initial content of `02_intent_decomposition.
 - **2026-12-03** (@samsassin): Scope set: Phase 1 without the atomic writes and locks. Baseline-only schema rules. XPath with `antchfx/xmlquery` and jq with `itchyny/gojq`. The M3 base shell is in scope.
 - **2026-12-03** (@samsassin): Resolved the five open questions. XPath matches unprefixed local names. The shell writes `<!DOCTYPE html>` only and keeps the remote URLs. `INV-002` also bans `LoadURL`. Workspace discovery and the configuration loader stay in scope.
 - **2026-12-03** (@samsassin): PLANNED -> READY. All invariants and evidence requirements have commands. All open questions are resolved.
+- **2026-12-03** (@samsassin): Accepted the three concerns of the [implementation plan](../build-work/WORK-ITEM-002_implementation-plan.md). `EV-002` uses `--format text` for the XPath query. Types with no `doc-type` use kebab-case keys. The CI workflow runs `INV-002` and `INV-004`.
